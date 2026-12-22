@@ -1,0 +1,41 @@
+name: watch
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: watch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read  # Read the end of the certificate of the site.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the key and its remaining time
+        run: scripts/check-keys.sh 60
+      - name: Check the certificate that GitHub renews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          end=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .https_certificate.expires_at)
+          left=$((($(date --date="$end" +%s) - $(date +%s)) / 86400))
+          echo "certificate: $left days left"
+          [ "$left" -ge 20 ]
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Compare the published site with the repository
+        run: scripts/check-published.sh

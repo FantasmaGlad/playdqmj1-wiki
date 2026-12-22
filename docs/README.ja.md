@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="icons/codeberg.svg" width="16" height="16" valign="middle" alt="Codeberg">&nbsp;ミラー： <a href="https://codeberg.org/FantasmaGlad/playdqmj1-wiki">codeberg.org/FantasmaGlad/playdqmj1-wiki</a>
+  <a href="https://codeberg.org/FantasmaGlad/playdqmj1-wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="icons/codeberg-white.svg"><img src="icons/codeberg.svg" width="16" height="16" valign="middle" alt="Codeberg"></picture></a>&nbsp;バックアップ：<a href="https://codeberg.org/FantasmaGlad/playdqmj1-wiki">codeberg.org/FantasmaGlad/playdqmj1-wiki</a>
 </p>
 
 <p align="center">
@@ -44,4 +44,4 @@
 
 ## ライセンス
 
-MIT：[LICENSE](../LICENSE)。パッケージ画像とゲーム『ドラゴンクエストモンスターズ ジョーカー』は、このライセンスの対象外です。その権利はすべて SQUARE ENIX が留保しています。PlayDQMJ1 はファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。
+MIT：[LICENSE](../LICENSE)。パッケージ画像とゲーム『ドラゴンクエストモンスターズ ジョーカー』は、このライセンスの対象外です。その権利と音楽の権利は、すべて ARMOR PROJECT、BIRD STUDIO、SQUARE ENIX、SUGIYAMA KOBO に帰属します。PlayDQMJ1 はファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。

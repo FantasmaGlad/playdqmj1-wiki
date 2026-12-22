@@ -12,4 +12,4 @@ pnpm run test
 pnpm run build
 ```
 
-A page says the same thing in every language: a change of one carries the others. No text, image or sound of the game enters this repository.
+A page says the same thing in every language: a change of one carries the others. Apart from the cover art of the readme, no text, image or sound of the game enters this repository.

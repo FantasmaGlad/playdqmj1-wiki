@@ -14,7 +14,7 @@ export const JA: Locale = {
   footer: {
     label: "サイトマップ",
     rights:
-      "ファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。『ドラゴンクエストモンスターズ ジョーカー』の権利はすべて SQUARE ENIX に帰属します。",
+      "ファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。『ドラゴンクエストモンスターズ ジョーカー』とその音楽の権利は、すべて ARMOR PROJECT、BIRD STUDIO、SQUARE ENIX、SUGIYAMA KOBO に帰属します。",
     game: {
       title: "ゲーム",
       play: "遊ぶ",

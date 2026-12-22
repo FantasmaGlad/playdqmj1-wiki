@@ -74,8 +74,10 @@ test("the sitemap gives every address once, with the day of its last change", ()
 });
 
 test("a page whose content changes changes its day too", () => {
-  const current = digest(PAGES.map(({ html }) => capture(html, /<body>([^]*)<\/body>/)));
+  const seen = [/<title>([^<]+)<\/title>/, /<meta name="description" content="([^"]+)">/, /<body>([^]*)<\/body>/];
+  const current = digest(PAGES.map(({ html }) => seen.map((pattern) => capture(html, pattern))));
   assert.equal(current, HOME.digest, `${HOME.path}: set "changed" to today and "digest" to ${current}`);
+  assert.ok(HOME.changed <= new Date().toISOString().slice(0, 10), HOME.changed);
 });
 
 test("the page of an absent address stays out of the search engines and leads to every language", () => {

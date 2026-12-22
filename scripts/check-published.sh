@@ -45,7 +45,8 @@ for address in "${addresses[@]}"; do
   echo "$address is the page of the repository, with its headers"
   grep --only-matching --extended-regexp '<a [^>]*href="https://[^"]+' "$page" | sed 's/.*href="//' >> "$work/links"
 done
-[ "$(code "$SITE/absent")" = 404 ]
+answer=$(code "$SITE/absent")
+[ "$answer" = 404 ] || { echo "an absent address answers $answer" >&2 && exit 1; }
 echo "an absent address answers 404"
 
 for address in http://dqmj1.wiki/ https://www.dqmj1.wiki/ http://www.dqmj1.wiki/; do

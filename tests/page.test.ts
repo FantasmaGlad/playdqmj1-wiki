@@ -33,7 +33,7 @@ test("the footer holds the same links in every language and says whom the rights
     for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) {
       assert.ok(locale.footer.rights.includes(holder), `${locale.lang}: ${holder}`);
     }
-    return links(footer).map((href) => href.replace(/^(https:\/\/security\.dqmj1\.wiki)\/(fr|ja)\/$/, "$1/"));
+    return links(footer).map((href) => href.replace(/^(https:\/\/(?:reverse|security)\.dqmj1\.wiki)\/(fr|ja)\/$/, "$1/"));
   });
   for (const kind of kinds) {
     assert.deepEqual(kind, [
@@ -43,6 +43,7 @@ test("the footer holds the same links in every language and says whom the rights
       "https://play.dqmj1.wiki/status",
       "https://github.com/FantasmaGlad/playdqmj1-client",
       "https://codeberg.org/FantasmaGlad/playdqmj1-client",
+      "https://reverse.dqmj1.wiki/",
       "https://github.com/FantasmaGlad/playdqmj1-client/blob/main/docs/CONTRIBUTING.md",
       "https://security.dqmj1.wiki/",
       "/",

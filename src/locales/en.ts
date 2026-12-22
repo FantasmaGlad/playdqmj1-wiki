@@ -1,0 +1,28 @@
+import type { Locale } from "./text.ts";
+
+export const EN: Locale = {
+  lang: "en",
+  territory: "en_US",
+  name: "English",
+  title: "PlayDQMJ1 | Dragon Quest Monsters: Joker fan project",
+  description:
+    "The monsters and the music of Dragon Quest Monsters: Joker in your browser, from your own ROM, which stays on your device. Unofficial fan project.",
+  lead: "The monsters and the music of Dragon Quest Monsters: Joker, in your browser, from your own ROM.",
+  play: "Play",
+  code: "Source code",
+  missing: "This page does not exist.",
+  footer: {
+    label: "Site map",
+    rights:
+      "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters: Joker belong to SQUARE ENIX.",
+    game: { title: "Game", play: "Play", leaderboards: "Leaderboards", replays: "Replays", status: "Server status" },
+    project: {
+      title: "Project",
+      source: "Source code",
+      copy: "Backup copy on Codeberg",
+      contribute: "Contribute",
+      report: "Report a vulnerability",
+    },
+    languages: "Languages",
+  },
+};

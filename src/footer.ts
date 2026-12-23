@@ -24,10 +24,10 @@ function language(other: Locale, current: Locale, path: string): string {
 export function renderFooter(locale: Locale, path: string): string {
   const { label, rights, game, project, languages } = locale.footer;
   const games: Link[] = [
-    [GAME, game.play],
-    [`${GAME}/leaderboards`, game.leaderboards],
-    [`${GAME}/replays`, game.replays],
-    [`${GAME}/status`, game.status],
+    [`${GAME}${pathOf(locale)}`, game.play],
+    [`${GAME}${pathOf(locale)}leaderboards`, game.leaderboards],
+    [`${GAME}${pathOf(locale)}replays`, game.replays],
+    [`${GAME}${pathOf(locale)}status`, game.status],
   ];
   const projects: Link[] = [
     [SOURCE, project.source],

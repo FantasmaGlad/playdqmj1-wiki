@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { brotliCompressSync } from "node:zlib";
+import { pathOf } from "../src/locales/index.ts";
 import { CODEBERG, GITHUB } from "../src/logos.ts";
 import { renderMissing } from "../src/missing.ts";
 import { PAGES } from "./pages.ts";
@@ -15,11 +16,11 @@ test("the page leads to the game, then to the code on GitHub and on Codeberg", (
   for (const { locale, html } of PAGES) {
     const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
     assert.deepEqual(links(main), [
-      "https://play.dqmj1.wiki",
+      `https://play.dqmj1.wiki${pathOf(locale)}`,
       "https://github.com/FantasmaGlad/playdqmj1-client",
       "https://codeberg.org/FantasmaGlad/playdqmj1-client",
     ]);
-    assert.ok(main.includes(`href="https://play.dqmj1.wiki">${locale.play}</a>`));
+    assert.ok(main.includes(`href="https://play.dqmj1.wiki${pathOf(locale)}">${locale.play}</a>`));
     for (const name of ["GitHub", "Codeberg"]) {
       assert.match(main, new RegExp(`aria-label="${name}" title="${name}"><svg [^>]*aria-hidden="true">`));
     }
@@ -33,11 +34,14 @@ test("the footer holds the same links in every language and says whom the rights
     for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) {
       assert.ok(locale.footer.rights.includes(holder), `${locale.lang}: ${holder}`);
     }
-    return links(footer).map((href) => href.replace(/^(https:\/\/(?:reverse|security)\.dqmj1\.wiki)\/(fr|ja)\/$/, "$1/"));
+    const own = links(footer).filter((href) => /^https:\/\/\w+\.dqmj1\.wiki\//.test(href));
+    assert.equal(own.length, 6, locale.lang);
+    for (const href of own) assert.ok(new URL(href).pathname.startsWith(pathOf(locale)), `${locale.lang}: ${href}`);
+    return links(footer).map((href) => href.replace(/^(https:\/\/(?:play|reverse|security)\.dqmj1\.wiki)\/(fr|ja)\//, "$1/"));
   });
   for (const kind of kinds) {
     assert.deepEqual(kind, [
-      "https://play.dqmj1.wiki",
+      "https://play.dqmj1.wiki/",
       "https://play.dqmj1.wiki/leaderboards",
       "https://play.dqmj1.wiki/replays",
       "https://play.dqmj1.wiki/status",

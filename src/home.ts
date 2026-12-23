@@ -1,13 +1,13 @@
 import { escape } from "./escape.ts";
 import { renderFooter } from "./footer.ts";
 import { COPY, GAME, SOURCE } from "./links.ts";
-import { DEFAULT_LOCALE, LOCALES, urlOf } from "./locales/index.ts";
+import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { CODEBERG, GITHUB } from "./logos.ts";
 import { siteName } from "./structured.ts";
 import { POLICY, STYLE } from "./style.ts";
 
-export const HOME = { path: "/", changed: "2026-12-22", digest: "002041ac6970f1fa" } as const;
+export const HOME = { path: "/", changed: "2026-12-23", digest: "7ded9589ce7ac1a9" } as const;
 
 function alternates(): string[] {
   const links = LOCALES.map((locale) => [locale.lang, urlOf(locale)]);
@@ -57,7 +57,7 @@ ${head(locale)}
 <main>
 <h1>PlayDQMJ1</h1>
 <p class="lead">${escape(locale.lead)}</p>
-<a class="play" href="${GAME}">${escape(locale.play)}</a>
+<a class="play" href="${GAME}${pathOf(locale)}">${escape(locale.play)}</a>
 <ul class="code" aria-label="${escape(locale.code)}">
 ${forge("GitHub", SOURCE, GITHUB)}
 ${forge("Codeberg", COPY, CODEBERG)}

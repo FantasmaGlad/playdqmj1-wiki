@@ -11,6 +11,7 @@ export const EN: Locale = {
   play: "Play",
   code: "Source code",
   missing: "This page does not exist.",
+  share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters: Joker", "Unofficial fan project"] },
   footer: {
     label: "Site map",
     rights:
@@ -21,6 +22,7 @@ export const EN: Locale = {
       source: "Source code",
       copy: "Backup copy on Codeberg",
       decompilation: "Decompilation",
+      music: "Music workshop",
       contribute: "Contribute",
       report: "Report a vulnerability",
     },

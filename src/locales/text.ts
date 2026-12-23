@@ -8,11 +8,12 @@ export type Locale = {
   play: string;
   code: string;
   missing: string;
+  share: { title: string; lines: readonly string[] };
   footer: {
     label: string;
     rights: string;
     game: { title: string; play: string; leaderboards: string; replays: string; status: string };
-    project: { title: string; source: string; copy: string; decompilation: string; contribute: string; report: string };
+    project: { title: string; source: string; copy: string; decompilation: string; music: string; contribute: string; report: string };
     languages: string;
   };
 };

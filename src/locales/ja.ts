@@ -11,6 +11,7 @@ export const JA: Locale = {
   play: "遊ぶ",
   code: "ソースコード",
   missing: "このページは存在しません。",
+  share: { title: "PlayDQMJ1", lines: ["ドラゴンクエストモンスターズ ジョーカー", "非公式のファンプロジェクト"] },
   footer: {
     label: "サイトマップ",
     rights:
@@ -27,6 +28,7 @@ export const JA: Locale = {
       source: "ソースコード",
       copy: "Codeberg のミラー",
       decompilation: "逆コンパイル",
+      music: "作曲ツール",
       contribute: "開発に参加する",
       report: "脆弱性を報告する",
     },

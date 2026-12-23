@@ -4,10 +4,11 @@ import { COPY, GAME, SOURCE } from "./links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { CODEBERG, GITHUB } from "./logos.ts";
+import { shareImage } from "./share.ts";
 import { siteName } from "./structured.ts";
 import { POLICY, STYLE } from "./style.ts";
 
-export const HOME = { path: "/", changed: "2026-12-23", digest: "7ded9589ce7ac1a9" } as const;
+export const HOME = { path: "/", changed: "2026-12-23", digest: "974246e4f47ee622" } as const;
 
 function alternates(): string[] {
   const links = LOCALES.map((locale) => [locale.lang, urlOf(locale)]);
@@ -39,6 +40,7 @@ function head(locale: Locale): string {
     `<link rel="canonical" href="${urlOf(locale)}">`,
     ...alternates(),
     ...sharing(locale),
+    ...shareImage(locale),
     ...(locale === DEFAULT_LOCALE ? [siteName()] : []),
     STYLE,
   ].join("\n");

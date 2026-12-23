@@ -1,5 +1,5 @@
 import { escape } from "./escape.ts";
-import { CONTRIBUTING, COPY, GAME, ROM_MAP, SECURITY, SOURCE } from "./links.ts";
+import { CONTRIBUTING, COPY, GAME, MUSIC, ROM_MAP, SECURITY, SOURCE } from "./links.ts";
 import { LOCALES, pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 
@@ -33,6 +33,7 @@ export function renderFooter(locale: Locale, path: string): string {
     [SOURCE, project.source],
     [COPY, project.copy],
     [`${ROM_MAP}${pathOf(locale)}`, project.decompilation],
+    [`${MUSIC}${pathOf(locale)}`, project.music],
     [CONTRIBUTING, project.contribute],
     [`${SECURITY}${pathOf(locale)}`, project.report],
   ];

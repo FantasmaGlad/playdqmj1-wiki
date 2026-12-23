@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  PlayDQMJ1のトップページ。英語、フランス語、日本語に対応しています。
+  PlayDQMJ1 のトップページ。英語、フランス語、日本語に対応しています。
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 | [playdqmj1-core](https://github.com/FantasmaGlad/playdqmj1-core) | データ形式、バトル、通信プロトコル |
 | [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse) | ROM 用ツールと検証 |
 | [playdqmj1-decomp](https://github.com/FantasmaGlad/playdqmj1-decomp) | [reverse.dqmj1.wiki](https://reverse.dqmj1.wiki) |
-| [playdqmj1-security](https://github.com/FantasmaGlad/playdqmj1-security) | [security.dqmj1.wiki](https://security.dqmj1.wiki) |
+| [playdqmj1-security](https://github.com/FantasmaGlad/playdqmj1-security) | 脆弱性の報告とリリース鍵 |
 
 ## ライセンス
 

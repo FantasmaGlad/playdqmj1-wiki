@@ -7,7 +7,7 @@ import { CODEBERG, GITHUB } from "./logos.ts";
 import { siteName } from "./structured.ts";
 import { POLICY, STYLE } from "./style.ts";
 
-export const HOME = { path: "/", changed: "2026-12-22", digest: "b5280c0292daeba9" } as const;
+export const HOME = { path: "/", changed: "2026-12-22", digest: "002041ac6970f1fa" } as const;
 
 function alternates(): string[] {
   const links = LOCALES.map((locale) => [locale.lang, urlOf(locale)]);

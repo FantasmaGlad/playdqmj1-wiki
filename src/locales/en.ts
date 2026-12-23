@@ -20,6 +20,7 @@ export const EN: Locale = {
       title: "Project",
       source: "Source code",
       copy: "Backup copy on Codeberg",
+      decompilation: "Decompilation",
       contribute: "Contribute",
       report: "Report a vulnerability",
     },

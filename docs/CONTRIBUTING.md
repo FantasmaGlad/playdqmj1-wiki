@@ -12,6 +12,6 @@ pnpm run test
 pnpm run build
 ```
 
-A page says the same thing in every language: a change of one carries the others. Apart from the cover art of the readme and of the share images, no text, image or sound of the game enters this repository.
+A page says the same thing in every language: a change of one carries the others. Apart from the cover art of the readme and of the share images, and the icon that a browser shows beside the title of a page, no text, image or sound of the game enters this repository.
 
 `pnpm run share` draws the images of `public/share/`, which a link to a page shows, from the texts of `src/locales/`. The files of `scripts/share/` are the same in each repository that has a site. Its font, under its own [license](../scripts/share/OFL.txt), holds the letters in use: `subset.py` adds one.

@@ -25,7 +25,7 @@ node "$root/src/build.ts"
 key=$(cd "$root/public" && find .well-known/openpgpkey/hu -type f)
 mapfile -t images < <(cd "$root/dist" && find share -type f)
 [ "${#images[@]}" -gt 0 ]
-for file in .well-known/security.txt "$key" robots.txt sitemap.xml "${images[@]}"; do
+for file in .well-known/security.txt "$key" robots.txt sitemap.xml favicon.ico icon.png "${images[@]}"; do
   compare "$SITE/$file" "$root/dist/$file"
 done
 compare "$SECURITY/.well-known/security.txt" "$root/public/.well-known/security.txt"

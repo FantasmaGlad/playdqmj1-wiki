@@ -35,9 +35,9 @@ test("the footer holds the same links in every language and says whom the rights
       assert.ok(locale.footer.rights.includes(holder), `${locale.lang}: ${holder}`);
     }
     const own = links(footer).filter((href) => /^https:\/\/\w+\.dqmj1\.wiki\//.test(href));
-    assert.equal(own.length, 7, locale.lang);
+    assert.equal(own.length, 8, locale.lang);
     for (const href of own) assert.ok(new URL(href).pathname.startsWith(pathOf(locale)), `${locale.lang}: ${href}`);
-    return links(footer).map((href) => href.replace(/^(https:\/\/(?:play|reverse|music|security)\.dqmj1\.wiki)\/(fr|ja)\//, "$1/"));
+    return links(footer).map((href) => href.replace(/^(https:\/\/(?:play|reverse|music|packages|security)\.dqmj1\.wiki)\/(fr|ja)\//, "$1/"));
   });
   for (const kind of kinds) {
     assert.deepEqual(kind, [
@@ -49,6 +49,7 @@ test("the footer holds the same links in every language and says whom the rights
       "https://codeberg.org/FantasmaGlad/playdqmj1-client",
       "https://reverse.dqmj1.wiki/",
       "https://music.dqmj1.wiki/",
+      "https://packages.dqmj1.wiki/",
       "https://github.com/FantasmaGlad/playdqmj1-client/blob/main/docs/CONTRIBUTING.md",
       "https://security.dqmj1.wiki/",
       "/",

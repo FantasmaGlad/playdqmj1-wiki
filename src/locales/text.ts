@@ -5,6 +5,7 @@ export type Locale = {
   title: string;
   description: string;
   lead: string;
+  progress: readonly [string, string, string];
   play: string;
   code: string;
   missing: string;

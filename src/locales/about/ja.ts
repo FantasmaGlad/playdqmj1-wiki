@@ -22,7 +22,7 @@ export const ABOUT_JA: About = {
     uses: {
       play: "お持ちの ROM から、ゲームのモデルを表示し、音楽を再生します。",
       music: "お持ちの ROM に入っているゲームの楽器で作曲します。",
-      reverse: "欧州版 ROM の構成図を見られます。特定した関数ごとに、アドレス、状態、呼び出し関係、コードを掲載しています。",
+      reverse: "欧州版 ROM の構成図を見られます。特定した関数ごとに、アドレス、状態、呼び出し関係を掲載し、公開済みのものはコードも見られます。",
       packages: "Linux、macOS、Windows にクライアントをインストールし、最新の状態に保ちます。",
       security: "脆弱性を報告したり、公開鍵でリリースを検証したりできます。",
     },
@@ -32,7 +32,7 @@ export const ABOUT_JA: About = {
     texts: [
       "クライアントのエンジンは一つです。パソコンではネイティブのプログラムとして、ブラウザでは同じコードが WebAssembly として、WebGPU または WebGL 2 を使って動きます。",
       "ファイル形式、バトルのルール、通信プロトコルは playdqmj1-core にまとめています。クライアント、サーバー、ROM 用のツールが同じライブラリを使うため、ルールを書く場所は一か所だけです。",
-      "逆コンパイルの対象は欧州版 ROM です。playdqmj1-reverse は関数の構成図を作り、元のコードと新しいコードを並べて実行して結果を比べます。playdqmj1-decomp は関数を C で書き直します。",
+      "逆コンパイルの対象は欧州版 ROM です。playdqmj1-reverse は関数の構成図を作り、元のコードと新しいコードを並べて実行して結果を比べます。playdqmj1-decomp はそのうちゲーム本体の関数を C で書き直します。",
     ],
   },
   repositories: {
@@ -45,7 +45,7 @@ export const ABOUT_JA: About = {
       "playdqmj1-web": "ビューアのページと公開ポータル",
       "playdqmj1-music": "作曲ツール",
       "playdqmj1-reverse": "ROM 用のツール、関数の構成図、比較用の環境",
-      "playdqmj1-decomp": "C で書き直したゲームと、構成図のサイト",
+      "playdqmj1-decomp": "C による逆コンパイル（進行中）と、構成図のサイト",
       "playdqmj1-packages": "署名付きの APT、DNF、Zypper、pacman リポジトリ",
       "homebrew-playdqmj1": "macOS 用の Homebrew cask",
       "playdqmj1-overlay": "Gentoo 用の Portage オーバーレイ",

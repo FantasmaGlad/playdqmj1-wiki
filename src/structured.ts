@@ -21,7 +21,7 @@ export function projectFacts(locale: Locale, path: string): string {
       name: "PlayDQMJ1",
       description: lead,
       url: urlOf(locale),
-      operatingSystem: identity.runs[1],
+      operatingSystem: ["Linux", "Windows", "macOS"],
       license: LICENSE,
       sameAs: [SOURCE, COPY],
       about: {

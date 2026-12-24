@@ -22,7 +22,7 @@ export const ABOUT_EN: About = {
     uses: {
       play: "See the models and hear the music of the game from your own ROM.",
       music: "Write music with the instruments of the game, from your own ROM.",
-      reverse: "Read the map of the European ROM: address, status, calls and code of each located function.",
+      reverse: "Read the map of the European ROM: address, status and calls of each located function, and its code when it is published.",
       packages: "Install the client on Linux, macOS or Windows, and keep it up to date.",
       security: "Report a vulnerability, or check a release with the public keys.",
     },
@@ -32,7 +32,7 @@ export const ABOUT_EN: About = {
     texts: [
       "The client is one engine. On the desktop it is a native program, in the browser the same code runs as WebAssembly, with WebGPU or WebGL 2.",
       "The file formats, the battle rules and the network protocol live in playdqmj1-core. The client, the server and the ROM tools use that library, so that a rule is written once.",
-      "The decompilation works from the European ROM. playdqmj1-reverse maps its functions and runs the original code beside the new one to compare their results, and playdqmj1-decomp rewrites them in C.",
+      "The decompilation works from the European ROM. playdqmj1-reverse maps its functions and runs the original code beside the new one to compare their results, and playdqmj1-decomp rewrites those of the game in C.",
     ],
   },
   repositories: {
@@ -45,7 +45,7 @@ export const ABOUT_EN: About = {
       "playdqmj1-web": "Page of the viewer and public portal",
       "playdqmj1-music": "Music workshop",
       "playdqmj1-reverse": "ROM tools, map of the functions, comparison bench",
-      "playdqmj1-decomp": "The game in C, and the site that shows its map",
+      "playdqmj1-decomp": "The decompilation in C, in progress, and the site that shows the map",
       "playdqmj1-packages": "Signed APT, DNF, Zypper and pacman repositories",
       "homebrew-playdqmj1": "Homebrew cask, for macOS",
       "playdqmj1-overlay": "Portage overlay, for Gentoo",

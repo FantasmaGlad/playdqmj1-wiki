@@ -1,0 +1,68 @@
+import { escape } from "./escape.ts";
+import { FAVICON } from "./favicon.ts";
+import { renderFooter } from "./footer.ts";
+import { DEFAULT_LOCALE, LOCALES, urlOf } from "./locales/index.ts";
+import type { Locale } from "./locales/text.ts";
+import { shareImage } from "./share.ts";
+import { POLICY, STYLE } from "./style.ts";
+
+export type Frame = {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  facts: readonly string[];
+  main: string;
+};
+
+function alternates(path: string): string[] {
+  const links = LOCALES.map((locale) => [locale.lang, urlOf(locale, path)]);
+  return [...links, ["x-default", urlOf(DEFAULT_LOCALE, path)]].map(
+    ([language, href]) => `<link rel="alternate" hreflang="${language}" href="${href}">`,
+  );
+}
+
+function sharing({ locale, path, title, description }: Frame): string[] {
+  const properties = [
+    ["og:type", "website"],
+    ["og:site_name", "PlayDQMJ1"],
+    ["og:title", title],
+    ["og:description", description],
+    ["og:url", urlOf(locale, path)],
+    ["og:locale", locale.territory],
+    ...LOCALES.filter((other) => other !== locale).map((other) => ["og:locale:alternate", other.territory]),
+  ];
+  return properties.map(([name, value = ""]) => `<meta property="${name}" content="${escape(value)}">`);
+}
+
+function head(frame: Frame): string {
+  const { locale, path, title, description, facts } = frame;
+  return [
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<meta http-equiv="Content-Security-Policy" content="${POLICY}">`,
+    `<title>${escape(title)}</title>`,
+    `<meta name="description" content="${escape(description)}">`,
+    `<link rel="canonical" href="${urlOf(locale, path)}">`,
+    ...alternates(path),
+    ...FAVICON,
+    ...sharing(frame),
+    ...shareImage(locale),
+    ...facts,
+    STYLE,
+  ].join("\n");
+}
+
+export function renderFrame(frame: Frame): string {
+  return `<!doctype html>
+<html lang="${frame.locale.lang}">
+<head>
+${head(frame)}
+</head>
+<body>
+${frame.main}
+${renderFooter(frame.locale, frame.path)}
+</body>
+</html>
+`;
+}

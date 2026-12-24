@@ -1,4 +1,5 @@
 import { escape } from "./escape.ts";
+import { FAVICON } from "./favicon.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf } from "./locales/index.ts";
 import { POLICY, STYLE } from "./style.ts";
 
@@ -14,6 +15,7 @@ export function renderMissing(): string {
 <meta http-equiv="Content-Security-Policy" content="${POLICY}">
 <meta name="robots" content="noindex">
 <title>404 | PlayDQMJ1</title>
+${FAVICON.join("\n")}
 ${STYLE}
 </head>
 <body>

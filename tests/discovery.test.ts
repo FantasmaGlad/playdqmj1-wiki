@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { robots, sitemap } from "../src/crawlers.ts";
-import { HOME } from "../src/home.ts";
 import { LOCALES, pathOf, urlOf } from "../src/locales/index.ts";
 import { renderMissing } from "../src/missing.ts";
+import { VIEWS } from "../src/pages.ts";
 import { PAGES } from "./pages.ts";
 
 const capture = (html: string, pattern: RegExp): string => {
@@ -53,7 +53,7 @@ test("a shared link shows the address, the language and the text of the page", (
 });
 
 test("the address of the site alone names the site", () => {
-  const named = PAGES.filter(({ html }) => html.includes("application/ld+json"));
+  const named = PAGES.filter(({ html }) => html.includes('"@type":"WebSite"'));
   assert.deepEqual(named.map(({ locale, path }) => urlOf(locale, path)), ["https://dqmj1.wiki/"]);
   const facts = capture(named[0]?.html ?? "", /<script type="application\/ld\+json">([^<]+)<\/script>/);
   assert.deepEqual(JSON.parse(facts), {
@@ -66,7 +66,7 @@ test("the address of the site alone names the site", () => {
 });
 
 test("the sitemap gives every address once, with the day of its last change", () => {
-  const xml = sitemap(LOCALES.map((locale) => ({ url: urlOf(locale), changed: HOME.changed })));
+  const xml = sitemap(PAGES.map(({ locale, path, changed }) => ({ url: urlOf(locale, path), changed })));
   const listed = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)];
   assert.deepEqual(listed.map(([, url]) => url).sort(), PAGES.map(({ locale, path }) => urlOf(locale, path)).sort());
   assert.equal(robots, "User-agent: *\nAllow: /\n\nSitemap: https://dqmj1.wiki/sitemap.xml\n");
@@ -75,9 +75,12 @@ test("the sitemap gives every address once, with the day of its last change", ()
 
 test("a page whose content changes changes its day too", () => {
   const seen = [/<title>([^<]+)<\/title>/, /<meta name="description" content="([^"]+)">/, /<body>([^]*)<\/body>/];
-  const current = digest(PAGES.map(({ html }) => seen.map((pattern) => capture(html, pattern))));
-  assert.equal(current, HOME.digest, `${HOME.path}: set "changed" to today and "digest" to ${current}`);
-  assert.ok(HOME.changed <= new Date().toISOString().slice(0, 10), HOME.changed);
+  for (const { path, changed, digest: expected } of VIEWS) {
+    const own = PAGES.filter((page) => page.path === path);
+    const current = digest(own.map(({ html }) => seen.map((pattern) => capture(html, pattern))));
+    assert.equal(current, expected, `${path}: set "changed" to today and "digest" to ${current}`);
+    assert.ok(changed <= new Date().toISOString().slice(0, 10), changed);
+  }
 });
 
 test("the page of an absent address stays out of the search engines and leads to every language", () => {

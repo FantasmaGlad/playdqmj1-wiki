@@ -1,12 +1,36 @@
-import { SITE } from "./links.ts";
+import { COPY, LICENSE, SITE, SOURCE } from "./links.ts";
+import { urlOf } from "./locales/index.ts";
+import type { Locale } from "./locales/text.ts";
+
+const block = (facts: object): string =>
+  `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...facts }).replaceAll("<", "\\u003c")}</script>`;
 
 export function siteName(): string {
-  const facts = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "PlayDQMJ1",
-    alternateName: new URL(SITE).host,
-    url: `${SITE}/`,
-  };
-  return `<script type="application/ld+json">${JSON.stringify(facts).replaceAll("<", "\\u003c")}</script>`;
+  return block({ "@type": "WebSite", name: "PlayDQMJ1", alternateName: new URL(SITE).host, url: `${SITE}/` });
+}
+
+export function projectFacts(locale: Locale, path: string): string {
+  const { heading, lead, identity, names } = locale.about;
+  return block({
+    "@type": "AboutPage",
+    name: heading,
+    url: urlOf(locale, path),
+    inLanguage: locale.lang,
+    mainEntity: {
+      "@type": "SoftwareApplication",
+      name: "PlayDQMJ1",
+      description: lead,
+      url: urlOf(locale),
+      operatingSystem: ["Linux", "Windows", "macOS"],
+      license: LICENSE,
+      sameAs: [SOURCE, COPY],
+      about: {
+        "@type": "VideoGame",
+        name: names.game,
+        alternateName: names.others,
+        gamePlatform: identity.system[1],
+        publisher: { "@type": "Organization", name: identity.publisher[1] },
+      },
+    },
+  });
 }

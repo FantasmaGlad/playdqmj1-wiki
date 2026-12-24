@@ -8,7 +8,7 @@ import { shareImage } from "./share.ts";
 import { siteName } from "./structured.ts";
 import { POLICY, STYLE } from "./style.ts";
 
-export const HOME = { path: "/", changed: "2026-12-23", digest: "974246e4f47ee622" } as const;
+export const HOME = { path: "/", changed: "2026-12-24", digest: "e0065e213ab86287" } as const;
 
 function alternates(): string[] {
   const links = LOCALES.map((locale) => [locale.lang, urlOf(locale)]);

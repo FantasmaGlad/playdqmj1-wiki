@@ -29,6 +29,7 @@ export const JA: Locale = {
       copy: "Codeberg のミラー",
       decompilation: "逆コンパイル",
       music: "作曲ツール",
+      packages: "パッケージ",
       contribute: "開発に参加する",
       report: "脆弱性を報告する",
     },

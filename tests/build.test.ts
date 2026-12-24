@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { robots } from "../src/crawlers.ts";
+import { SITE } from "../src/links.ts";
 import { pathOf, urlOf } from "../src/locales/index.ts";
 import { renderMissing } from "../src/missing.ts";
 import { PAGES } from "./pages.ts";
@@ -37,4 +38,7 @@ test("the published folder answers for the domain and for the search engines", (
   assert.equal(keys.length, 1);
   assert.equal(`${published(keys[0] ?? "")}.txt`, keys[0]);
   assert.match(keys[0] ?? "", /^[0-9a-f]{32}\.txt$/);
+  const publication = readFileSync(new URL(".github/workflows/pages.yml", root), "utf8");
+  assert.ok(publication.includes(` scripts/announce.sh ${new URL(SITE).host} public <<< `));
+  assert.ok(publication.includes(`(scripts/changed-addresses.sh dist/sitemap.xml ${SITE}/sitemap.xml)`));
 });

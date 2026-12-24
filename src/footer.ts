@@ -1,5 +1,5 @@
 import { escape } from "./escape.ts";
-import { CONTRIBUTING, COPY, GAME, MUSIC, PACKAGES, ROM_MAP, SECURITY, SOURCE } from "./links.ts";
+import { CONTRIBUTING, COPY, GAME, MUSIC, PACKAGES, PROJECT_PATH, ROM_MAP, SECURITY, SOURCE } from "./links.ts";
 import { LOCALES, pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 
@@ -30,6 +30,7 @@ export function renderFooter(locale: Locale, path: string): string {
     [`${GAME}${pathOf(locale)}status`, game.status],
   ];
   const projects: Link[] = [
+    [pathOf(locale, PROJECT_PATH), project.about],
     [SOURCE, project.source],
     [COPY, project.copy],
     [`${ROM_MAP}${pathOf(locale)}`, project.decompilation],

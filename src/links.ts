@@ -1,4 +1,5 @@
 export const SITE = "https://dqmj1.wiki";
+export const PROJECT_PATH = "/project/";
 export const GAME = "https://play.dqmj1.wiki";
 export const SECURITY = "https://security.dqmj1.wiki";
 export const ROM_MAP = "https://reverse.dqmj1.wiki";
@@ -6,4 +7,8 @@ export const MUSIC = "https://music.dqmj1.wiki";
 export const PACKAGES = "https://packages.dqmj1.wiki";
 export const SOURCE = "https://github.com/FantasmaGlad/playdqmj1-client";
 export const COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-client";
+export const LICENSE = `${SOURCE}/blob/main/LICENSE`;
+export const SERVICES = { play: GAME, music: MUSIC, reverse: ROM_MAP, packages: PACKAGES, security: SECURITY } as const;
+export const repositoryOf = (name: string): string => `https://github.com/FantasmaGlad/${name}`;
+export const MISTAKE = `${repositoryOf("playdqmj1-wiki")}/issues/new/choose`;
 export const CONTRIBUTING = `${SOURCE}/blob/main/docs/CONTRIBUTING.md`;

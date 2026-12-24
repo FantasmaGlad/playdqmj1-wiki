@@ -1,3 +1,4 @@
+import { ABOUT_FR } from "./about/fr.ts";
 import type { Locale } from "./text.ts";
 
 export const FR: Locale = {
@@ -11,12 +12,13 @@ export const FR: Locale = {
   progress: [
     "Marche : ouvre votre ROM, montre ses modèles, joue sa musique, réglages.",
     "Pas encore : combats, exploration, sauvegardes.",
-    "Prévu : combats, jeu en solo, matchs en ligne, replays.",
+    "Prévu : combats, jeu en solo, matchs en ligne, rediffusions.",
   ],
   play: "Ouvrir la visionneuse",
   code: "Code source",
   missing: "Cette page n’existe pas.",
   share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters: Joker", "Projet de fans non officiel"] },
+  about: ABOUT_FR,
   footer: {
     label: "Plan du site",
     rights:
@@ -24,6 +26,7 @@ export const FR: Locale = {
     game: { title: "Jeu", play: "Ouvrir la visionneuse", leaderboards: "Classements", replays: "Rediffusions", status: "État du serveur" },
     project: {
       title: "Projet",
+      about: "À propos du projet",
       source: "Code source",
       copy: "Copie de secours sur Codeberg",
       decompilation: "Décompilation",

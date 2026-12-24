@@ -6,14 +6,14 @@ import { brotliCompressSync } from "node:zlib";
 import { pathOf } from "../src/locales/index.ts";
 import { CODEBERG, GITHUB } from "../src/logos.ts";
 import { renderMissing } from "../src/missing.ts";
-import { PAGES } from "./pages.ts";
+import { HOMES, PAGES } from "./pages.ts";
 
 const MOST_BYTES = 10_240;
 const EVERY = [...PAGES.map(({ html }) => html), renderMissing()];
 const links = (html: string): string[] => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
 
 test("the page leads to the game, then to the code on GitHub and on Codeberg", () => {
-  for (const { locale, html } of PAGES) {
+  for (const { locale, html } of HOMES) {
     const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
     assert.deepEqual(links(main), [
       `https://play.dqmj1.wiki${pathOf(locale)}`,
@@ -28,7 +28,7 @@ test("the page leads to the game, then to the code on GitHub and on Codeberg", (
 });
 
 test("the page says what works, what does not and what is planned before it offers the viewer", () => {
-  for (const { locale, html } of PAGES) {
+  for (const { locale, html } of HOMES) {
     const before = html.slice(html.indexOf("<main>"), html.indexOf('class="play"'));
     assert.deepEqual([...before.matchAll(/<li>([^<]+)<\/li>/g)].map(([, line]) => line), locale.progress, locale.lang);
     assert.equal(html.split(locale.progress[0]).length, 2, locale.lang);
@@ -36,7 +36,7 @@ test("the page says what works, what does not and what is planned before it offe
 });
 
 test("the footer holds the same links in every language and says whom the rights belong to", () => {
-  const kinds = PAGES.map(({ locale, html }) => {
+  const kinds = PAGES.map(({ locale, path, html }) => {
     const footer = html.slice(html.indexOf("<footer>"));
     assert.ok(footer.includes(locale.footer.rights));
     for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) {
@@ -45,9 +45,11 @@ test("the footer holds the same links in every language and says whom the rights
     const own = links(footer).filter((href) => /^https:\/\/\w+\.dqmj1\.wiki\//.test(href));
     assert.equal(own.length, 8, locale.lang);
     for (const href of own) assert.ok(new URL(href).pathname.startsWith(pathOf(locale)), `${locale.lang}: ${href}`);
-    return links(footer).map((href) => href.replace(/^(https:\/\/(?:play|reverse|music|packages|security)\.dqmj1\.wiki)\/(fr|ja)\//, "$1/"));
+    const plain = links(footer).map((href) => href.replace(/^(https:\/\/(?:play|reverse|music|packages|security)\.dqmj1\.wiki)\/(fr|ja)\//, "$1/"));
+    assert.equal(plain[4], pathOf(locale, "/project/"));
+    return { path, kind: plain.toSpliced(4, 1) };
   });
-  for (const kind of kinds) {
+  for (const { path, kind } of kinds) {
     assert.deepEqual(kind, [
       "https://play.dqmj1.wiki/",
       "https://play.dqmj1.wiki/leaderboards",
@@ -60,21 +62,21 @@ test("the footer holds the same links in every language and says whom the rights
       "https://packages.dqmj1.wiki/",
       "https://github.com/FantasmaGlad/playdqmj1-client/blob/main/docs/CONTRIBUTING.md",
       "https://security.dqmj1.wiki/",
-      "/",
-      "/fr/",
-      "/ja/",
+      path,
+      `/fr${path}`,
+      `/ja${path}`,
     ]);
   }
 });
 
-test("a page needs one request, runs no script and allows its own style only", () => {
+test("a page needs nothing but its icon, runs no script and allows its own style only", () => {
   for (const html of EVERY) {
     assert.deepEqual(html.replace(/<script type="application\/ld\+json">/, "").match(/<script|<iframe|<img|\ssrc=|@import|url\((?!#)/g), null);
     const related = [...html.matchAll(/<link rel="([^"]+)"/g)].map(([, kind]) => kind);
-    assert.deepEqual(related.filter((kind) => kind !== "canonical" && kind !== "alternate"), []);
+    assert.deepEqual(related.filter((kind) => !["canonical", "alternate", "icon"].includes(kind ?? "")), []);
     const style = /<style>([^]*?)<\/style>/.exec(html)?.[1] ?? "";
     const digest = createHash("sha256").update(style).digest("base64");
-    const policy = `default-src 'none'; style-src 'sha256-${digest}'; base-uri 'none'; form-action 'none'`;
+    const policy = `default-src 'none'; style-src 'sha256-${digest}'; img-src 'self'; base-uri 'none'; form-action 'none'`;
     assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy" content="${policy}">`));
     assert.ok(html.indexOf("Content-Security-Policy") < html.indexOf("<style>"));
     assert.doesNotMatch(html, / style="/);

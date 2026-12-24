@@ -7,7 +7,7 @@ import { pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { projectFacts } from "./structured.ts";
 
-export const PROJECT = { path: PROJECT_PATH, changed: "2026-12-24", digest: "244c2d9df01ef01d" } as const;
+export const PROJECT = { path: PROJECT_PATH, changed: "2026-12-24", digest: "671e29a32226c87d" } as const;
 
 const link = (href: string, label: string): string => `<a href="${href}">${escape(label)}</a>`;
 const paragraphs = (texts: readonly string[]): string => texts.map((text) => `<p>${escape(text)}</p>`).join("\n");

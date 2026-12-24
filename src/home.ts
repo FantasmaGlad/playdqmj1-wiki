@@ -8,7 +8,7 @@ import { shareImage } from "./share.ts";
 import { siteName } from "./structured.ts";
 import { POLICY, STYLE } from "./style.ts";
 
-export const HOME = { path: "/", changed: "2026-12-24", digest: "e0065e213ab86287" } as const;
+export const HOME = { path: "/", changed: "2026-12-24", digest: "f4c88649789e4c19" } as const;
 
 function alternates(): string[] {
   const links = LOCALES.map((locale) => [locale.lang, urlOf(locale)]);
@@ -59,6 +59,9 @@ ${head(locale)}
 <main>
 <h1>PlayDQMJ1</h1>
 <p class="lead">${escape(locale.lead)}</p>
+<ul class="progress">
+${locale.progress.map((line) => `<li>${escape(line)}</li>`).join("\n")}
+</ul>
 <a class="play" href="${GAME}${pathOf(locale)}">${escape(locale.play)}</a>
 <ul class="code" aria-label="${escape(locale.code)}">
 ${forge("GitHub", SOURCE, GITHUB)}

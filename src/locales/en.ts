@@ -6,9 +6,14 @@ export const EN: Locale = {
   name: "English",
   title: "PlayDQMJ1 | Dragon Quest Monsters: Joker fan project",
   description:
-    "The monsters and the music of Dragon Quest Monsters: Joker in your browser, from your own ROM, which stays on your device. Unofficial fan project.",
+    "Viewer for the models and the music of Dragon Quest Monsters: Joker. No battle can be played yet. Unofficial fan project.",
   lead: "The monsters and the music of Dragon Quest Monsters: Joker, in your browser, from your own ROM.",
-  play: "Play",
+  progress: [
+    "Works: opens your ROM, shows its models, plays its music, settings.",
+    "Not yet: battles, exploration, saves.",
+    "Planned: battles, the solo game, online matches, replays.",
+  ],
+  play: "Open the viewer",
   code: "Source code",
   missing: "This page does not exist.",
   share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters: Joker", "Unofficial fan project"] },
@@ -16,7 +21,7 @@ export const EN: Locale = {
     label: "Site map",
     rights:
       "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters: Joker and its music belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO.",
-    game: { title: "Game", play: "Play", leaderboards: "Leaderboards", replays: "Replays", status: "Server status" },
+    game: { title: "Game", play: "Open the viewer", leaderboards: "Leaderboards", replays: "Replays", status: "Server status" },
     project: {
       title: "Project",
       source: "Source code",

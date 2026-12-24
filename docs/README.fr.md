@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://dqmj1.wiki/fr/"><b>dqmj1.wiki</b></a> ·
-  <a href="https://play.dqmj1.wiki/fr/"><b>Jouer</b></a> ·
+  <a href="https://play.dqmj1.wiki/fr/"><b>Ouvrir la visionneuse</b></a> ·
   <a href="https://security.dqmj1.wiki/fr/">Sécurité</a>
 </p>
 

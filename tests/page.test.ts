@@ -27,6 +27,14 @@ test("the page leads to the game, then to the code on GitHub and on Codeberg", (
   }
 });
 
+test("the page says what works, what does not and what is planned before it offers the viewer", () => {
+  for (const { locale, html } of PAGES) {
+    const before = html.slice(html.indexOf("<main>"), html.indexOf('class="play"'));
+    assert.deepEqual([...before.matchAll(/<li>([^<]+)<\/li>/g)].map(([, line]) => line), locale.progress, locale.lang);
+    assert.equal(html.split(locale.progress[0]).length, 2, locale.lang);
+  }
+});
+
 test("the footer holds the same links in every language and says whom the rights belong to", () => {
   const kinds = PAGES.map(({ locale, html }) => {
     const footer = html.slice(html.indexOf("<footer>"));

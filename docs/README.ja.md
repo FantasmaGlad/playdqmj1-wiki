@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://dqmj1.wiki/ja/"><b>dqmj1.wiki</b></a> ·
-  <a href="https://play.dqmj1.wiki/ja/"><b>遊ぶ</b></a> ·
+  <a href="https://play.dqmj1.wiki/ja/"><b>ビューアを開く</b></a> ·
   <a href="https://security.dqmj1.wiki/ja/">セキュリティ</a>
 </p>
 

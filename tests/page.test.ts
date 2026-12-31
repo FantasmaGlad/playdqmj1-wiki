@@ -31,7 +31,8 @@ test("the home page says the three steps, then leads to the decompilation, to th
 
 test("each page has the same bar, which leads past itself and marks the page", () => {
   for (const { locale, path, html } of PAGES) {
-    const { skip, nav } = locale;
+    const { skip, nav, topics } = locale;
+    const views = [["/decompilation/", topics.decompilation.nav], ["/multiplayer/", topics.multiplayer.nav], ["/port/", topics.port.nav], ["/formats/", topics.formats.nav], ["/project/", nav.project]] as const;
     const here = (view: string): string => (view === path ? ' aria-current="page"' : "");
     assert.ok(html.includes(`<body>
 <div class="screen">
@@ -40,7 +41,7 @@ test("each page has the same bar, which leads past itself and marks the page", (
 <nav aria-label="${nav.label}">
 <p class="brand"><a href="${pathOf(locale)}"${here("/")}>PlayDQMJ1</a></p>
 <ul>
-<li><a href="${pathOf(locale, "/project/")}"${here("/project/")}>${nav.project}</a></li>
+${views.map(([view, name]) => `<li><a href="${pathOf(locale, view)}"${here(view)}>${name}</a></li>`).join("\n")}
 </ul>
 </nav>
 </header>
@@ -124,7 +125,7 @@ test("the text stands out in both themes and the keyboard shows where it is", ()
   for (const { ink = "", muted = "", ground = "" } of themes) {
     assert.ok(contrast(ink, ground) >= 7 && contrast(muted, ground) >= 7, JSON.stringify([ink, muted, ground]));
   }
-  assert.match(css, /a:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}/);
+  assert.match(css, /^:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}$/m);
 });
 
 test("a page has one title, and its other titles follow it", () => {

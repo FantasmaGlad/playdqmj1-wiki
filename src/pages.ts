@@ -2,6 +2,7 @@ import { HOME, renderHome } from "./home.ts";
 import type { Locale } from "./locales/text.ts";
 import type { Progress } from "./progress.ts";
 import { PROJECT, renderProject } from "./project.ts";
+import { renderTopic, TOPICS } from "./topics.ts";
 
 export type View = {
   readonly path: string;
@@ -13,6 +14,7 @@ export type View = {
 
 export const VIEWS: readonly View[] = [
   { ...HOME, render: renderHome },
+  ...TOPICS.map((topic) => ({ ...topic, render: renderTopic(topic) })),
   { ...PROJECT, render: renderProject },
 ];
 

@@ -27,4 +27,5 @@ test("the refused words are seen in each language, and the right ones pass", () 
   ]) assert.notDeepEqual(refusedIn(text), [], text);
   for (const text of ["Unofficial fan project", "Projet de fans non officiel", "ファンによる非公式のプロジェクトです", "Open your own ROM", "Install the viewer"]) assert.deepEqual(refusedIn(text), [], text);
   for (const title of ["Online battles", "Combats en ligne", "オンライン対戦", "Replays"]) assert.notEqual(plannedIn(title), undefined, title);
+  for (const title of ["Online multiplayer: not playable yet", "Multijoueur en ligne : pas encore jouable", "オンライン対戦：まだ遊べません"]) assert.equal(plannedIn(title), undefined, title);
 });

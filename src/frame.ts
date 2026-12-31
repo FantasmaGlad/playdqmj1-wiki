@@ -4,6 +4,7 @@ import { renderFooter } from "./footer.ts";
 import { PROJECT_PATH } from "./links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
+import { TOPIC_NAMES } from "./locales/topics/text.ts";
 import { shareImage } from "./share.ts";
 import { POLICY, STYLE } from "./style.ts";
 
@@ -55,8 +56,9 @@ function head(frame: Frame): string {
 }
 
 function bar(locale: Locale, path: string): string {
-  const { skip, nav } = locale;
-  const links = ([[PROJECT_PATH, nav.project]] as const).map(
+  const { skip, nav, topics } = locale;
+  const views = [...TOPIC_NAMES.map((name) => [`/${name}/`, topics[name].nav] as const), [PROJECT_PATH, nav.project] as const];
+  const links = views.map(
     ([view, name]) => `<li><a href="${pathOf(locale, view)}"${view === path ? ' aria-current="page"' : ""}>${escape(name)}</a></li>`,
   );
   return `<a class="skip" href="#content">${escape(skip)}</a>

@@ -1,4 +1,4 @@
-import { COPY, LICENSE, SITE, SOURCE } from "./links.ts";
+import { COPY, DECOMPILATION, LICENSE, SITE, SOURCE, TOPIC_LINKS } from "./links.ts";
 import { urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 
@@ -12,6 +12,11 @@ export function siteName(): string {
 export function breadcrumb(locale: Locale, path: string, heading: string): string {
   const items = [["PlayDQMJ1", urlOf(locale)], [heading, urlOf(locale, path)]].map(([name, item], rank) => ({ "@type": "ListItem", position: rank + 1, name, item }));
   return block({ "@type": "BreadcrumbList", itemListElement: items });
+}
+
+export function sourceCode(locale: Locale, path: string): string {
+  const { heading, lead } = locale.topics.decompilation;
+  return block({ "@type": "SoftwareSourceCode", name: heading, description: lead, url: urlOf(locale, path), codeRepository: DECOMPILATION, programmingLanguage: "C", license: TOPIC_LINKS.license });
 }
 
 export function projectFacts(locale: Locale, path: string): string {

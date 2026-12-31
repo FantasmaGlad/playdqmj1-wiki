@@ -1,4 +1,5 @@
 import type { About } from "./about/text.ts";
+import type { Topics } from "./topics/text.ts";
 
 export type Locale = {
   lang: string;
@@ -21,6 +22,7 @@ export type Locale = {
   missing: string;
   share: { title: string; lines: readonly string[] };
   about: About;
+  topics: Topics;
   footer: {
     label: string;
     rights: string;

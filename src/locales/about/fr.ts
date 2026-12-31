@@ -27,14 +27,6 @@ export const ABOUT_FR: About = {
       security: "Signaler une faille, ou vérifier une version avec les clés publiques.",
     },
   },
-  built: {
-    title: "Comment il est construit",
-    texts: [
-      "Le client est un seul moteur. Sur ordinateur, c’est un programme natif ; dans le navigateur, le même code s’exécute en WebAssembly, avec WebGPU ou WebGL 2.",
-      "Les formats de fichiers, les règles de combat et le protocole réseau sont dans playdqmj1-core. Le client, le serveur et les outils de la ROM emploient cette bibliothèque : une règle n’est écrite qu’une fois.",
-      "La décompilation part de la ROM européenne. playdqmj1-reverse dresse la carte de ses fonctions et exécute le code d’origine à côté du nouveau pour comparer leurs résultats, et playdqmj1-decomp réécrit en C celles du jeu.",
-    ],
-  },
   repositories: {
     title: "Dépôts",
     heads: ["Dépôt", "Contenu"],
@@ -69,7 +61,7 @@ export const ABOUT_FR: About = {
     texts: [
       "Le client est aujourd’hui une visionneuse, pas un moyen de jouer au jeu.",
       "Aucune ROM n’est fournie. Vous ouvrez celle de votre propre exemplaire, et elle reste sur votre appareil.",
-      "La plupart des fonctions décompilées sont encore des brouillons de décompilateur, et aucune n’est prouvée égale à l’originale.",
+      "La plupart des fonctions décompilées sont encore des brouillons de décompilateur.",
     ],
   },
   rights: "Droits",

@@ -20,7 +20,7 @@ test("a language says everything that the default one says", () => {
 });
 
 test("each sentence keeps the figures of the default language, in the same order", () => {
-  const figures = (text: string): string[] => text.replaceAll(/DQMJ1|ジョーカー1/g, "").match(/\d+/g) ?? [];
+  const figures = (text: string): string[] => text.replaceAll(/DQMJ1|ジョーカー1/gi, "").match(/\d+/g) ?? [];
   const expected = leaves(DEFAULT_LOCALE).map(figures);
   for (const locale of LOCALES) assert.deepEqual(leaves(locale).map(figures), expected, locale.lang);
 });

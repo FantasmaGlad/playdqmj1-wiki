@@ -2,23 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOCALES, pathOf, urlOf } from "../src/locales/index.ts";
 import { REPOSITORIES } from "../src/locales/about/text.ts";
-import { SITE } from "../src/links.ts";
-import { mainOf, PROJECTS } from "./pages.ts";
-
-const plain = (html: string): string =>
-  html.replaceAll(/<[^>]+>/g, " ").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
-const factsOf = (html: string): object[] => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)</g)].map(([, text = ""]) => JSON.parse(text) as object);
-const leaves = (value: unknown): [string, string][] =>
-  Object.entries(value as object).flatMap(([key, item]): [string, string][] => (typeof item === "string" ? [[key, item]] : leaves(item).map(([name, text]) => [Array.isArray(value) ? key : name.replace(/^\d+$/, key), text])));
-
-function unseen(facts: object, html: string): string[] {
-  const shown = plain(html.slice(html.indexOf("<body>")));
-  const links = [...html.matchAll(/<(?:a|link) [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
-  return leaves(facts)
-    .filter(([key]) => !["@context", "@type", "inLanguage"].includes(key))
-    .filter(([, text]) => (text.startsWith("https://") ? !links.includes(text) && !links.includes(text.replace(SITE, "")) : !shown.includes(text)))
-    .map(([, text]) => text);
-}
+import { factsOf, leaves, mainOf, PROJECTS, unseen } from "./pages.ts";
 
 test("the structured data of the project says nothing that the page does not show", () => {
   assert.equal(PROJECTS.length, LOCALES.length);

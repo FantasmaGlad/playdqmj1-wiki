@@ -27,14 +27,6 @@ export const ABOUT_EN: About = {
       security: "Report a vulnerability, or check a release with the public keys.",
     },
   },
-  built: {
-    title: "How it is built",
-    texts: [
-      "The client is one engine. On the desktop it is a native program, in the browser the same code runs as WebAssembly, with WebGPU or WebGL 2.",
-      "The file formats, the battle rules and the network protocol live in playdqmj1-core. The client, the server and the ROM tools use that library, so that a rule is written once.",
-      "The decompilation works from the European ROM. playdqmj1-reverse maps its functions and runs the original code beside the new one to compare their results, and playdqmj1-decomp rewrites those of the game in C.",
-    ],
-  },
   repositories: {
     title: "Repositories",
     heads: ["Repository", "Content"],
@@ -69,7 +61,7 @@ export const ABOUT_EN: About = {
     texts: [
       "The client is a viewer today, not a way to play the game.",
       "No ROM is provided. You open the ROM of your own copy, and it stays on your device.",
-      "Most of the decompiled functions are still drafts of a decompiler, and no function is proven equal to the original yet.",
+      "Most of the decompiled functions are still drafts of a decompiler.",
     ],
   },
   rights: "Rights",

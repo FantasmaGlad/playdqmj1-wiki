@@ -6,5 +6,7 @@ const REFUSED = [
 ];
 const PLANNED = /\b(?:battles?|combats?|match(?:e?s)?|online|en ligne|multiplayer|multijoueur|replays?|rediffusions?|leaderboards?|classements?)\b|バトル|戦闘|対戦|オンライン|リプレイ|ランキング/i;
 
+const ABSENT = /\bnot playable yet\b|pas encore jouable|まだ遊べません/i;
+
 export const refusedIn = (text: string): string[] => REFUSED.flatMap((pattern) => pattern.exec(text)?.[0] ?? []);
-export const plannedIn = (title: string): string | undefined => PLANNED.exec(title)?.[0];
+export const plannedIn = (title: string): string | undefined => (ABSENT.test(title) ? undefined : PLANNED.exec(title)?.[0]);

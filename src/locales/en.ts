@@ -1,5 +1,6 @@
 import { ABOUT_EN } from "./about/en.ts";
 import type { Locale } from "./text.ts";
+import { TOPICS_EN } from "./topics/en.ts";
 
 export const EN: Locale = {
   lang: "en",
@@ -31,6 +32,7 @@ export const EN: Locale = {
   missing: "This page does not exist.",
   share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters: Joker", "Unofficial fan project"] },
   about: ABOUT_EN,
+  topics: TOPICS_EN,
   footer: {
     label: "Site map",
     rights:

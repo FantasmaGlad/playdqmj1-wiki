@@ -59,7 +59,10 @@ test("the home page gives the count in figures of its language, with its day", (
     'En C au <time datetime="2026-01-02">2 janvier 2026</time> : 1 234 des 4 321 fonctions du jeu.',
     '<time datetime="2026-01-02">2026年1月2日</time>時点で、ゲームの関数 4,321 個のうち 1,234 個を C で書き終えています。',
   ]);
-  assert.deepEqual(LOCALES.map((locale) => counted(locale, "{day}", { ...SAMPLE, date: "2027-01-01" }).replaceAll(/<[^>]+>/g, "")), ["1 January 2027", "1er janvier 2027", "2027年1月1日"]);
+  assert.deepEqual(
+    LOCALES.map((locale) => counted(locale, "{day}", { ...SAMPLE, date: "2027-01-01" })),
+    ["1 January 2027", "1er janvier 2027", "2027年1月1日"].map((day) => `<time datetime="2027-01-01">${day}</time>`),
+  );
 });
 
 test("a page that shows the count takes the day of the count, once it is the later one", () => {

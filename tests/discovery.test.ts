@@ -35,7 +35,10 @@ test("a page has a title and a description of its own", () => {
   const descriptions = PAGES.map(({ html }) => capture(html, /<meta name="description" content="([^"]+)">/));
   assert.equal(new Set(titles).size, PAGES.length);
   assert.equal(new Set(descriptions).size, PAGES.length);
-  for (const text of titles) assert.ok(/^PlayDQMJ1 \| | \| PlayDQMJ1$/.test(text) && text.length <= 60, `${text.length} ${text}`);
+  for (const text of titles) {
+    assert.ok(text.startsWith("PlayDQMJ1 | ") || text.endsWith(" | PlayDQMJ1"), text);
+    assert.ok(text.length <= 60, `${text.length} ${text}`);
+  }
   for (const text of descriptions) assert.ok(text.length >= 50 && text.length <= 160, `${text.length} ${text}`);
 });
 

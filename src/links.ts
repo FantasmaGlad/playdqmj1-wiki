@@ -11,6 +11,7 @@ export const LICENSE = `${SOURCE}/blob/main/LICENSE`;
 export const SERVICES = { play: GAME, music: MUSIC, reverse: ROM_MAP, packages: PACKAGES, security: SECURITY } as const;
 export const repositoryOf = (name: string): string => `https://github.com/FantasmaGlad/${name}`;
 export const DECOMPILATION = repositoryOf("playdqmj1-decomp");
+export const DECOMPILATION_COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-decomp";
 const main = (name: string, path: string): string => `${repositoryOf(name)}/${path.endsWith(".md") ? "blob" : "tree"}/main/${path}`;
 const CORE = "playdqmj1-core";
 const REVERSE = "playdqmj1-reverse";

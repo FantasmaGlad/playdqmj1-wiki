@@ -22,7 +22,7 @@ export const JA: Locale = {
     count: "{day}時点で、ゲームの関数 {functions} 個のうち {written} 個を C で書き終えています。",
     decompilation: "逆コンパイルを見る",
     viewer: "ビューアを開く",
-    follow: "GitHub で開発を追う",
+    code: "ソースコード",
   },
   progress: [
     "対応済み：お持ちの ROM の読み込み、モデル表示、音楽再生、設定。",

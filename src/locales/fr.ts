@@ -22,7 +22,7 @@ export const FR: Locale = {
     count: "En C au {day} : {written} des {functions} fonctions du jeu.",
     decompilation: "Voir la décompilation",
     viewer: "Ouvrir la visionneuse",
-    follow: "Suivre le projet sur GitHub",
+    code: "Code source",
   },
   progress: [
     "Marche : ouvre votre ROM, montre ses modèles, joue sa musique, réglages.",

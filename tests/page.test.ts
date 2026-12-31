@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { brotliCompressSync } from "node:zlib";
 import { pathOf } from "../src/locales/index.ts";
+import { CODEBERG, GITHUB } from "../src/logos.ts";
 import { renderMissing } from "../src/missing.ts";
 import { HOMES, mainOf, PAGES } from "./pages.ts";
 
@@ -11,10 +12,10 @@ const MOST_BYTES = 10_240;
 const EVERY = [...PAGES.map(({ html }) => html), renderMissing()];
 const links = (html: string): string[] => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
 
-test("the home page says the three steps, then leads to the decompilation, to the viewer and to GitHub", () => {
+test("the home page says the three steps, then leads to the decompilation, to the viewer and to both forges", () => {
   for (const { locale, html } of HOMES) {
     const main = mainOf(html);
-    const { heading, steps, decompilation, viewer, follow } = locale.home;
+    const { heading, steps, decompilation, viewer, code } = locale.home;
     assert.ok(main.includes(`<h1>${heading}</h1>`));
     assert.equal(steps.length, 3);
     assert.deepEqual([...main.matchAll(/<li><b>([^<]+)<\/b> ([^<]+)<\/li>/g)].map(([, name, text]) => [name, text]), steps);
@@ -22,7 +23,12 @@ test("the home page says the three steps, then leads to the decompilation, to th
     assert.deepEqual(ways, [
       ["main", `https://reverse.dqmj1.wiki${pathOf(locale)}`, decompilation],
       [undefined, `https://play.dqmj1.wiki${pathOf(locale)}`, viewer],
-      [undefined, "https://github.com/FantasmaGlad/playdqmj1-decomp", follow],
+    ]);
+    const forges = main.slice(main.indexOf(`<ul class="forges" aria-label="${code}">`));
+    const logos = [...forges.matchAll(/<li><a href="([^"]+)" aria-label="(\w+)" title="(\w+)"><svg [^>]*aria-hidden="true">/g)].map(([, ...logo]) => logo);
+    assert.deepEqual(logos, [
+      ["https://github.com/FantasmaGlad/playdqmj1-decomp", "GitHub", "GitHub"],
+      ["https://codeberg.org/FantasmaGlad/playdqmj1-decomp", "Codeberg", "Codeberg"],
     ]);
     assert.ok(main.indexOf("</ol>") < main.indexOf("<a "));
     for (const line of locale.progress) assert.ok(!html.includes(line), line);
@@ -83,9 +89,26 @@ test("the footer holds the same links in every language and says whom the rights
   }
 });
 
-test("a page needs nothing but its icon, runs no script and allows its own style only", () => {
+test("the logos are drawn as their owners draw them", () => {
+  const shapes = (svg: string): string[] => [...svg.matchAll(/ d="([^"]+)"/g)].map(([, shape = ""]) => shape);
+  const official = readFileSync(new URL("../docs/icons/codeberg.svg", import.meta.url), "utf8");
+  assert.equal(shapes(official).length, 2);
+  assert.deepEqual(shapes(CODEBERG), shapes(official));
+  const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+  assert.deepEqual([...css.matchAll(/--codeberg: (#\w+);/g)].map(([, color]) => color), ["#2185d0", "#fff"]);
+  const mark = createHash("sha256").update(shapes(GITHUB).join()).digest("hex");
+  assert.equal(mark, "fd34a5c2908d8dfb0c72c06ccb7de99c7085c2070d1c22682cd4073c960d9873");
+});
+
+test("the cover is the picture that was drawn from the one of the readme", () => {
+  const picture = readFileSync(new URL("../public/cover.webp", import.meta.url));
+  assert.equal(picture.toString("latin1", 0, 4) + picture.toString("latin1", 8, 12), "RIFFWEBP");
+  assert.equal(createHash("sha256").update(picture).digest("hex"), "28870c0d887aee5d2c8747fc40148443aadc16252c0242c45f80d88b23c3e490");
+});
+
+test("a page needs nothing but its icon and the cover, runs no script and allows its own style only", () => {
   for (const html of EVERY) {
-    assert.deepEqual(html.replaceAll(/<script type="application\/ld\+json">/g, "").match(/<script|<iframe|<img|\ssrc=|@import|url\((?!#)/g), null);
+    assert.deepEqual(html.replaceAll(/<script type="application\/ld\+json">/g, "").match(/<script|<iframe|<img|\ssrc=|@import|image-set|url\((?!#)[^)]*\)/g), ['url("/cover.webp")']);
     const related = [...html.matchAll(/<link rel="([^"]+)"/g)].map(([, kind]) => kind);
     assert.deepEqual(related.filter((kind) => !["canonical", "alternate", "icon"].includes(kind ?? "")), []);
     const style = /<style>([^]*?)<\/style>/.exec(html)?.[1] ?? "";

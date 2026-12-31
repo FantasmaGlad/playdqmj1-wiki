@@ -16,7 +16,7 @@ export type Locale = {
     count: string;
     decompilation: string;
     viewer: string;
-    follow: string;
+    code: string;
   };
   progress: readonly [string, string, string];
   missing: string;

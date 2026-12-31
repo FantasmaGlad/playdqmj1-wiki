@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import type { ServerResponse } from "node:http";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { counted } from "../src/count.ts";
 import { DEFAULT_LOCALE, LOCALES } from "../src/locales/index.ts";
 import { dayOf, VIEWS } from "../src/pages.ts";
 import { loadProgress, readProgress } from "../src/progress.ts";
+import { rich } from "../src/rich.ts";
 import { HOMES, mainOf, SAMPLE, SAMPLE_TEXT } from "./pages.ts";
 import { serve } from "./serve.ts";
 
@@ -60,7 +60,7 @@ test("the home page gives the count in figures of its language, with its day", (
     '<time datetime="2026-01-02">2026年1月2日</time>時点で、ゲームの関数 4,321 個のうち 1,234 個を C で書き終えています。',
   ]);
   assert.deepEqual(
-    LOCALES.map((locale) => counted(locale, "{day}", { ...SAMPLE, date: "2027-01-01" })),
+    LOCALES.map((locale) => rich(locale, "{day}", { ...SAMPLE, date: "2027-01-01" })),
     ["1 January 2027", "1er janvier 2027", "2027年1月1日"].map((day) => `<time datetime="2027-01-01">${day}</time>`),
   );
 });
@@ -70,6 +70,6 @@ test("a page that shows the count takes the day of the count, once it is the lat
     const later = { ...SAMPLE, date: "2099-01-01" };
     assert.equal(dayOf(view, SAMPLE), view.changed);
     assert.equal(dayOf(view, later), view.counted ? later.date : view.changed);
-    assert.equal(view.render(DEFAULT_LOCALE, later).includes(later.date), view.counted, view.path);
+    assert.equal(view.render(DEFAULT_LOCALE, later).includes(`datetime="${later.date}"`), view.counted, view.path);
   }
 });

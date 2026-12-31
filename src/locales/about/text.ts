@@ -28,7 +28,6 @@ export type About = {
   identity: { game: Row; system: Row; publisher: Row; runs: Row; written: Row; license: Row };
   state: string;
   sites: { title: string; heads: Row; uses: Record<keyof typeof SERVICES, string> };
-  built: Part;
   repositories: { title: string; heads: Row; content: Record<(typeof REPOSITORIES)[number], string> };
   checks: Part & { keys: string; packages: string };
   limits: Part;

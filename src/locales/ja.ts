@@ -1,5 +1,6 @@
 import { ABOUT_JA } from "./about/ja.ts";
 import type { Locale } from "./text.ts";
+import { TOPICS_JA } from "./topics/ja.ts";
 
 export const JA: Locale = {
   lang: "ja",
@@ -31,6 +32,7 @@ export const JA: Locale = {
   missing: "このページは存在しません。",
   share: { title: "PlayDQMJ1", lines: ["ドラゴンクエストモンスターズ ジョーカー", "非公式のファンプロジェクト"] },
   about: ABOUT_JA,
+  topics: TOPICS_JA,
   footer: {
     label: "サイトマップ",
     rights:

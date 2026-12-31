@@ -20,7 +20,7 @@ test("a language says everything that the default one says", () => {
 });
 
 test("each sentence keeps the figures of the default language, in the same order", () => {
-  const figures = (text: string): string[] => text.replaceAll("PlayDQMJ1", "").match(/\d+/g) ?? [];
+  const figures = (text: string): string[] => text.replaceAll(/DQMJ1|ジョーカー1/g, "").match(/\d+/g) ?? [];
   const expected = leaves(DEFAULT_LOCALE).map(figures);
   for (const locale of LOCALES) assert.deepEqual(leaves(locale).map(figures), expected, locale.lang);
 });
@@ -33,4 +33,11 @@ test("a language has a standard tag, its own name and one address", () => {
   assert.equal(pathOf(DEFAULT_LOCALE), "/");
   assert.deepEqual(LOCALES.slice(1).map((locale) => pathOf(locale)), LOCALES.slice(1).map(({ lang }) => `/${lang}/`));
   assert.equal(new Set(LOCALES.map((locale) => pathOf(locale))).size, LOCALES.length);
+});
+
+test("each sentence has the places to fill of the default language", () => {
+  const places = (text: string): string[] => (text.match(/\{\w+\}/g) ?? []).sort();
+  const expected = leaves(DEFAULT_LOCALE).map(places);
+  assert.ok(expected.flat().length > 0);
+  for (const locale of LOCALES) assert.deepEqual(leaves(locale).map(places), expected, locale.lang);
 });

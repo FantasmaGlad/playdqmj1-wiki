@@ -1,7 +1,8 @@
 import { escape } from "./escape.ts";
 import { FAVICON } from "./favicon.ts";
 import { renderFooter } from "./footer.ts";
-import { DEFAULT_LOCALE, LOCALES, urlOf } from "./locales/index.ts";
+import { PROJECT_PATH } from "./links.ts";
+import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { shareImage } from "./share.ts";
 import { POLICY, STYLE } from "./style.ts";
@@ -53,6 +54,22 @@ function head(frame: Frame): string {
   ].join("\n");
 }
 
+function bar(locale: Locale, path: string): string {
+  const { skip, nav } = locale;
+  const links = ([[PROJECT_PATH, nav.project]] as const).map(
+    ([view, name]) => `<li><a href="${pathOf(locale, view)}"${view === path ? ' aria-current="page"' : ""}>${escape(name)}</a></li>`,
+  );
+  return `<a class="skip" href="#content">${escape(skip)}</a>
+<header>
+<nav aria-label="${escape(nav.label)}">
+<p class="brand"><a href="${pathOf(locale)}"${path === "/" ? ' aria-current="page"' : ""}>PlayDQMJ1</a></p>
+<ul>
+${links.join("\n")}
+</ul>
+</nav>
+</header>`;
+}
+
 export function renderFrame(frame: Frame): string {
   return `<!doctype html>
 <html lang="${frame.locale.lang}">
@@ -60,7 +77,10 @@ export function renderFrame(frame: Frame): string {
 ${head(frame)}
 </head>
 <body>
+<div class="screen">
+${bar(frame.locale, frame.path)}
 ${frame.main}
+</div>
 ${renderFooter(frame.locale, frame.path)}
 </body>
 </html>

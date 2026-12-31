@@ -22,7 +22,7 @@ export const ABOUT_FR: About = {
     uses: {
       play: "Voir les modèles et écouter la musique du jeu depuis votre propre ROM.",
       music: "Composer avec les instruments du jeu, depuis votre propre ROM.",
-      reverse: "Lire la carte de la ROM européenne : adresse, statut et appels de chaque fonction repérée, et son code quand il est publié.",
+      reverse: "Lire la carte de la ROM européenne : adresse, état et appels de chaque fonction repérée, et son code quand il est publié.",
       packages: "Installer le client sur Linux, macOS ou Windows, et le garder à jour.",
       security: "Signaler une faille, ou vérifier une version avec les clés publiques.",
     },
@@ -45,7 +45,7 @@ export const ABOUT_FR: About = {
       "playdqmj1-web": "Page de la visionneuse et portail public",
       "playdqmj1-music": "Atelier de musique",
       "playdqmj1-reverse": "Outils de la ROM, carte des fonctions, banc de comparaison",
-      "playdqmj1-decomp": "La décompilation en C, en pause, et le site qui montre la carte",
+      "playdqmj1-decomp": "Le jeu en C, et le site qui en montre l’avancement",
       "playdqmj1-packages": "Dépôts signés APT, DNF, Zypper et pacman",
       "homebrew-playdqmj1": "Cask Homebrew, pour macOS",
       "playdqmj1-overlay": "Overlay Portage, pour Gentoo",

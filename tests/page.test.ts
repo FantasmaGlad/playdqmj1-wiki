@@ -4,34 +4,47 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { brotliCompressSync } from "node:zlib";
 import { pathOf } from "../src/locales/index.ts";
-import { CODEBERG, GITHUB } from "../src/logos.ts";
 import { renderMissing } from "../src/missing.ts";
-import { HOMES, PAGES } from "./pages.ts";
+import { HOMES, mainOf, PAGES } from "./pages.ts";
 
 const MOST_BYTES = 10_240;
 const EVERY = [...PAGES.map(({ html }) => html), renderMissing()];
 const links = (html: string): string[] => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
 
-test("the page leads to the game, then to the code on GitHub and on Codeberg", () => {
+test("the home page says the three steps, then leads to the decompilation, to the viewer and to GitHub", () => {
   for (const { locale, html } of HOMES) {
-    const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
-    assert.deepEqual(links(main), [
-      `https://play.dqmj1.wiki${pathOf(locale)}`,
-      "https://github.com/FantasmaGlad/playdqmj1-client",
-      "https://codeberg.org/FantasmaGlad/playdqmj1-client",
+    const main = mainOf(html);
+    const { heading, steps, decompilation, viewer, follow } = locale.home;
+    assert.ok(main.includes(`<h1>${heading}</h1>`));
+    assert.equal(steps.length, 3);
+    assert.deepEqual([...main.matchAll(/<li><b>([^<]+)<\/b> ([^<]+)<\/li>/g)].map(([, name, text]) => [name, text]), steps);
+    const ways = [...main.matchAll(/<a (?:class="(\w+)" )?href="([^"]+)">([^<]+)<\/a>/g)].map(([, ...way]) => way);
+    assert.deepEqual(ways, [
+      ["main", `https://reverse.dqmj1.wiki${pathOf(locale)}`, decompilation],
+      [undefined, `https://play.dqmj1.wiki${pathOf(locale)}`, viewer],
+      [undefined, "https://github.com/FantasmaGlad/playdqmj1-decomp", follow],
     ]);
-    assert.ok(main.includes(`href="https://play.dqmj1.wiki${pathOf(locale)}">${locale.play}</a>`));
-    for (const name of ["GitHub", "Codeberg"]) {
-      assert.match(main, new RegExp(`aria-label="${name}" title="${name}"><svg [^>]*aria-hidden="true">`));
-    }
+    assert.ok(main.indexOf("</ol>") < main.indexOf("<a "));
+    for (const line of locale.progress) assert.ok(!html.includes(line), line);
   }
 });
 
-test("the page says what works, what does not and what is planned before it offers the viewer", () => {
-  for (const { locale, html } of HOMES) {
-    const before = html.slice(html.indexOf("<main>"), html.indexOf('class="play"'));
-    assert.deepEqual([...before.matchAll(/<li>([^<]+)<\/li>/g)].map(([, line]) => line), locale.progress, locale.lang);
-    assert.equal(html.split(locale.progress[0]).length, 2, locale.lang);
+test("each page has the same bar, which leads past itself and marks the page", () => {
+  for (const { locale, path, html } of PAGES) {
+    const { skip, nav } = locale;
+    const here = (view: string): string => (view === path ? ' aria-current="page"' : "");
+    assert.ok(html.includes(`<body>
+<div class="screen">
+<a class="skip" href="#content">${skip}</a>
+<header>
+<nav aria-label="${nav.label}">
+<p class="brand"><a href="${pathOf(locale)}"${here("/")}>PlayDQMJ1</a></p>
+<ul>
+<li><a href="${pathOf(locale, "/project/")}"${here("/project/")}>${nav.project}</a></li>
+</ul>
+</nav>
+</header>
+<main id="content"`), `${locale.lang} ${path}`);
   }
 });
 
@@ -71,7 +84,7 @@ test("the footer holds the same links in every language and says whom the rights
 
 test("a page needs nothing but its icon, runs no script and allows its own style only", () => {
   for (const html of EVERY) {
-    assert.deepEqual(html.replace(/<script type="application\/ld\+json">/, "").match(/<script|<iframe|<img|\ssrc=|@import|url\((?!#)/g), null);
+    assert.deepEqual(html.replaceAll(/<script type="application\/ld\+json">/g, "").match(/<script|<iframe|<img|\ssrc=|@import|url\((?!#)/g), null);
     const related = [...html.matchAll(/<link rel="([^"]+)"/g)].map(([, kind]) => kind);
     assert.deepEqual(related.filter((kind) => !["canonical", "alternate", "icon"].includes(kind ?? "")), []);
     const style = /<style>([^]*?)<\/style>/.exec(html)?.[1] ?? "";
@@ -88,17 +101,6 @@ test("a page stays light", () => {
     const bytes = brotliCompressSync(html).length;
     assert.ok(bytes <= MOST_BYTES, `${bytes} bytes`);
   }
-});
-
-test("the logos are drawn as their owners draw them", () => {
-  const shapes = (svg: string): string[] => [...svg.matchAll(/ d="([^"]+)"/g)].map(([, shape = ""]) => shape);
-  const official = readFileSync(new URL("../docs/icons/codeberg.svg", import.meta.url), "utf8");
-  assert.equal(shapes(official).length, 2);
-  assert.deepEqual(shapes(CODEBERG), shapes(official));
-  const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
-  assert.deepEqual([...css.matchAll(/--codeberg: (#\w+);/g)].map(([, color]) => color), ["#2185d0", "#fff"]);
-  const mark = createHash("sha256").update(shapes(GITHUB).join()).digest("hex");
-  assert.equal(mark, "fd34a5c2908d8dfb0c72c06ccb7de99c7085c2070d1c22682cd4073c960d9873");
 });
 
 const luminance = (color: string): number => {

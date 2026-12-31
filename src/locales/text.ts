@@ -3,13 +3,21 @@ import type { About } from "./about/text.ts";
 export type Locale = {
   lang: string;
   territory: string;
+  dates: string;
   name: string;
-  title: string;
-  description: string;
-  lead: string;
+  skip: string;
+  nav: { label: string; project: string };
+  home: {
+    title: string;
+    description: string;
+    heading: string;
+    steps: readonly (readonly [name: string, text: string])[];
+    count: string;
+    decompilation: string;
+    viewer: string;
+    follow: string;
+  };
   progress: readonly [string, string, string];
-  play: string;
-  code: string;
   missing: string;
   share: { title: string; lines: readonly string[] };
   about: About;

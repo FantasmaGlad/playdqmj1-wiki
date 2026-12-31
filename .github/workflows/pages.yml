@@ -3,6 +3,8 @@ name: pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "11 5 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -35,7 +37,7 @@ jobs:
           node-version: ${{ steps.pins.outputs.node }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test
-      - run: pnpm run build
+      - run: node src/build.ts
       - name: List the addresses that change
         id: addresses
         run: |

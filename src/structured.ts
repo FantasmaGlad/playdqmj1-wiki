@@ -9,6 +9,11 @@ export function siteName(): string {
   return block({ "@type": "WebSite", name: "PlayDQMJ1", alternateName: new URL(SITE).host, url: `${SITE}/` });
 }
 
+export function breadcrumb(locale: Locale, path: string, heading: string): string {
+  const items = [["PlayDQMJ1", urlOf(locale)], [heading, urlOf(locale, path)]].map(([name, item], rank) => ({ "@type": "ListItem", position: rank + 1, name, item }));
+  return block({ "@type": "BreadcrumbList", itemListElement: items });
+}
+
 export function projectFacts(locale: Locale, path: string): string {
   const { heading, lead, identity, names } = locale.about;
   return block({

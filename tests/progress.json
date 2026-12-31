@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "date": "2026-01-02",
+  "game": {
+    "functions": 4321,
+    "bytes": 98765
+  },
+  "in_c": {
+    "functions": 1234,
+    "bytes": 45678
+  },
+  "proven": {
+    "functions": 12,
+    "bytes": 345
+  }
+}

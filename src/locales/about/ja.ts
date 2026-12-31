@@ -45,7 +45,7 @@ export const ABOUT_JA: About = {
       "playdqmj1-web": "ビューアのページと公開ポータル",
       "playdqmj1-music": "作曲ツール",
       "playdqmj1-reverse": "ROM 用のツール、関数の構成図、比較用の環境",
-      "playdqmj1-decomp": "C による逆コンパイル（休止中）と、構成図のサイト",
+      "playdqmj1-decomp": "C で書き直したゲームのコードと、進捗を示すサイト",
       "playdqmj1-packages": "署名付きの APT、DNF、Zypper、pacman リポジトリ",
       "homebrew-playdqmj1": "macOS 用の Homebrew cask",
       "playdqmj1-overlay": "Gentoo 用の Portage オーバーレイ",

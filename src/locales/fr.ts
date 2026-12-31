@@ -4,18 +4,30 @@ import type { Locale } from "./text.ts";
 export const FR: Locale = {
   lang: "fr",
   territory: "fr_FR",
+  dates: "fr-FR",
   name: "Français",
-  title: "PlayDQMJ1 | Projet de fans de Dragon Quest Monsters: Joker",
-  description:
-    "Visionneuse des modèles et de la musique de Dragon Quest Monsters: Joker. Aucun combat n’est encore jouable. Projet de fans non officiel.",
-  lead: "Les monstres et la musique de Dragon Quest Monsters: Joker, dans votre navigateur, depuis votre propre ROM.",
+  skip: "Aller au contenu",
+  nav: { label: "Pages", project: "Projet" },
+  home: {
+    title: "PlayDQMJ1 | Dragon Quest Monsters: Joker en C et en Rust",
+    description:
+      "Décompilation de Dragon Quest Monsters: Joker (DQMJ1) en C, moteur en Rust pour PC et navigateur, serveur multijoueur. Aucun combat n’est encore jouable.",
+    heading: "Rouvrir Dragon Quest Monsters: Joker, fonction par fonction",
+    steps: [
+      ["Décompiler.", "Le code du jeu DS est réécrit en C, puis comparé à l’original."],
+      ["Recompiler.", "Un moteur en Rust doit reprendre ces règles, sur ordinateur et dans le navigateur. Pour l’instant, il montre les modèles et joue la musique."],
+      ["Jouer ensemble.", "Un serveur au code ouvert, pour les combats en ligne, est écrit et tourne, mais le client ne s’y connecte pas. Aucun match n’est encore jouable."],
+    ],
+    count: "En C au {day} : {written} des {functions} fonctions du jeu.",
+    decompilation: "Voir la décompilation",
+    viewer: "Ouvrir la visionneuse",
+    follow: "Suivre le projet sur GitHub",
+  },
   progress: [
     "Marche : ouvre votre ROM, montre ses modèles, joue sa musique, réglages.",
     "Pas encore : combats, exploration, sauvegardes.",
     "Prévu : combats, jeu en solo, matchs en ligne, rediffusions.",
   ],
-  play: "Ouvrir la visionneuse",
-  code: "Code source",
   missing: "Cette page n’existe pas.",
   share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters: Joker", "Projet de fans non officiel"] },
   about: ABOUT_FR,

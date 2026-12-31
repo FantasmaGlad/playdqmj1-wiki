@@ -5,9 +5,9 @@ import type { About } from "./locales/about/text.ts";
 import { REPOSITORIES } from "./locales/about/text.ts";
 import { pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
-import { projectFacts } from "./structured.ts";
+import { breadcrumb, projectFacts } from "./structured.ts";
 
-export const PROJECT = { path: PROJECT_PATH, changed: "2026-12-24", digest: "671e29a32226c87d" } as const;
+export const PROJECT = { path: PROJECT_PATH, changed: "2026-12-31", digest: "eeda6458b1cbd6a6", counted: false } as const;
 
 const link = (href: string, label: string): string => `<a href="${href}">${escape(label)}</a>`;
 const paragraphs = (texts: readonly string[]): string => texts.map((text) => `<p>${escape(text)}</p>`).join("\n");
@@ -38,9 +38,8 @@ export function renderProject(locale: Locale): string {
   const services = Object.entries(SERVICES).map(([name, site]) => [link(`${site}${home}`, new URL(site).host), sites.uses[name as keyof typeof SERVICES]] as const);
   const code = REPOSITORIES.map((name) => [link(repositoryOf(name), name), repositories.content[name]] as const);
   const proofs = `<p>${link(`${SECURITY}${home}`, checks.keys)} · ${link(`${PACKAGES}${home}`, checks.packages)}</p>`;
-  const main = `<main class="text">
+  const main = `<main id="content">
 <div>
-<p>${link(home, "PlayDQMJ1")}</p>
 <h1>${escape(about.heading)}</h1>
 <p class="lead">${escape(about.lead)}</p>
 </div>
@@ -54,5 +53,5 @@ ${section(limits.title, paragraphs(limits.texts))}
 ${section(rights, paragraphs([footer.rights]))}
 <p>${link(MISTAKE, about.mistake)}</p>
 </main>`;
-  return renderFrame({ locale, path: PROJECT.path, title, description, facts: [projectFacts(locale, PROJECT.path)], main });
+  return renderFrame({ locale, path: PROJECT.path, title, description, facts: [breadcrumb(locale, PROJECT.path, about.heading), projectFacts(locale, PROJECT.path)], main });
 }

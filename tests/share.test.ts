@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { drawCard } from "../scripts/share/card.ts";
 import { readPng, samePixels } from "../scripts/share/png.ts";
 import { SITE } from "../src/links.ts";
+import { LOCALES } from "../src/locales/index.ts";
 import { CARDS } from "../src/share.ts";
 import { PAGES } from "./pages.ts";
 
@@ -25,7 +26,8 @@ test("a shared link shows the image of its language, with its size and its text"
   }
 });
 
-test("each image is the one that the script draws, and stays light", () => {
+test("there is one image for each language, the one that the script draws, and it stays light", () => {
+  assert.deepEqual(readdirSync(new URL("../public/share/", import.meta.url)).sort(), LOCALES.map(({ lang }) => `${lang}.png`).sort());
   for (const [lang, card] of Object.entries(CARDS)) {
     assert.ok(image(lang).length <= MOST_BYTES, `${lang}: ${image(lang).length} bytes`);
     assert.ok(samePixels(readPng(image(lang)), drawCard(card)), `${lang}: run "pnpm run share"`);

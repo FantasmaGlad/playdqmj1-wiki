@@ -10,5 +10,6 @@ export const COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-client";
 export const LICENSE = `${SOURCE}/blob/main/LICENSE`;
 export const SERVICES = { play: GAME, music: MUSIC, reverse: ROM_MAP, packages: PACKAGES, security: SECURITY } as const;
 export const repositoryOf = (name: string): string => `https://github.com/FantasmaGlad/${name}`;
+export const DECOMPILATION = repositoryOf("playdqmj1-decomp");
 export const MISTAKE = `${repositoryOf("playdqmj1-wiki")}/issues/new/choose`;
 export const CONTRIBUTING = `${SOURCE}/blob/main/docs/CONTRIBUTING.md`;

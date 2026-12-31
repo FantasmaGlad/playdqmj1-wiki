@@ -19,12 +19,14 @@ ${FAVICON.join("\n")}
 ${STYLE}
 </head>
 <body>
+<div class="screen">
 <main>
 <h1>404</h1>
 <div class="absent">
 ${languages.join("\n")}
 </div>
 </main>
+</div>
 </body>
 </html>
 `;

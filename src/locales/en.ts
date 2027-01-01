@@ -16,7 +16,7 @@ export const EN: Locale = {
     heading: "Dragon Quest Monsters Joker, rebuilt function by function",
     lead: "PlayDQMJ1 is an unofficial fan project for Dragon Quest Monsters Joker (DQMJ1), the Nintendo DS game of scouting and synthesis released in Japan in 2006. The goal is to play it on PC and in the browser, alone and online. No battle can be played yet.",
     parts: [
-      ["The game in C", "The DS program is written back in C from its machine code. The battle module is fully written and remains to be proven. Exploration and menus come next."],
+      ["The game in C", "The DS program is written back in C from its machine code. The battle module is fully written, and nearly all its functions for damage and effects are proven equal to the original. Exploration and menus come next."],
       ["The engine", "A new program in Rust reads your own ROM, on PC and in the browser. It shows the models and plays the music."],
       ["Online play", "The match server is running, but the viewer cannot connect to it."],
     ],

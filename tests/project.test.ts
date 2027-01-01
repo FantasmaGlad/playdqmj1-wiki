@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LOCALES, pathOf, urlOf } from "../src/locales/index.ts";
 import { REPOSITORIES } from "../src/locales/about/text.ts";
@@ -24,6 +25,15 @@ test("the project names its author, its kind and where to install it, as the pag
     assert.deepEqual(mainEntity["author"], { "@type": "Person", name: "FantasmaGlad", url: "https://github.com/FantasmaGlad" });
     assert.equal(mainEntity["applicationCategory"], locale.about.identity.kind[1]);
     assert.equal(mainEntity["downloadUrl"], `https://packages.dqmj1.wiki${pathOf(locale)}`);
+  }
+});
+
+test("the page of the project shows the cover beside the facts of the game, with its size and its text", () => {
+  const picture = readFileSync(new URL("../public/cover.webp", import.meta.url));
+  const [width, height] = [picture.readUInt16LE(26) & 0x3fff, picture.readUInt16LE(28) & 0x3fff];
+  for (const { locale, html } of PROJECTS) {
+    assert.ok(mainOf(html).includes(`<div class="game">\n<img src="/cover.webp" width="${width}" height="${height}" alt="${locale.about.cover}">\n<dl>`), locale.lang);
+    assert.ok(locale.about.cover.includes(locale.about.names.game), locale.lang);
   }
 });
 

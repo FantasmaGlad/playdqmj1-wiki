@@ -1,0 +1,5 @@
+:lang(ja) :is(main, .rights) { line-height: 1.8; }
+:lang(ja) td { overflow-wrap: anywhere; }
+:lang(ja) h1 { line-height: 1.3; }
+:lang(ja) :is(main, .rights, footer li a) { word-break: auto-phrase; }
+:lang(ja) .home { line-height: 1.6; }

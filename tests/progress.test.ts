@@ -53,7 +53,7 @@ test("a count of today is read, and one of tomorrow is refused", ({ mock }) => {
 });
 
 test("the home page gives the count in figures of its language, with its day", () => {
-  const texts = HOMES.map(({ html }) => /<\/ul>\n<p>(.+)<\/p>/.exec(mainOf(html))?.[1]?.replaceAll(/\s/g, " "));
+  const texts = HOMES.map(({ html }) => /<p class="count">(.+)<\/p>/.exec(mainOf(html))?.[1]?.replaceAll(/\s/g, " "));
   assert.deepEqual(texts, [
     'As of <time datetime="2026-01-02">2 January 2026</time>, 1,234 of the game’s 4,321 functions are written in C, or 46% of its code.',
     'Au <time datetime="2026-01-02">2 janvier 2026</time>, 1 234 des 4 321 fonctions du jeu sont écrites en C, soit 46 % de son code.',

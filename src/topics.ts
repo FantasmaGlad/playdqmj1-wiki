@@ -36,5 +36,5 @@ export const renderTopic = ({ name, path }: Entry) => (locale: Locale, progress:
 ${sections.map((each) => section(each.title, contentOf(each, (text) => rich(locale, text, progress)))).join("\n")}
 </main>`;
   const facts = [breadcrumb(locale, path, heading), ...(name === "decompilation" ? [sourceCode(locale, path), progressData(locale, path, progress)] : [])];
-  return renderFrame({ locale, path, title, description, facts, main });
+  return renderFrame({ locale, path, title, description, facts, sheets: ["content"], main });
 };

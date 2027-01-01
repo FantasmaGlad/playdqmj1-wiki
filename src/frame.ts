@@ -6,7 +6,7 @@ import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { TOPIC_NAMES } from "./locales/topics/text.ts";
 import { shareImage } from "./share.ts";
-import { POLICY, STYLE } from "./style.ts";
+import { type Sheet, styleOf } from "./style.ts";
 
 export type Frame = {
   locale: Locale;
@@ -14,6 +14,7 @@ export type Frame = {
   title: string;
   description: string;
   facts: readonly string[];
+  sheets: readonly Sheet[];
   main: string;
 };
 
@@ -37,12 +38,15 @@ function sharing({ locale, path, title, description }: Frame): string[] {
   return properties.map(([name, value = ""]) => `<meta property="${name}" content="${escape(value)}">`);
 }
 
+const LANGUAGE_SHEETS: Readonly<Record<string, readonly Sheet[]>> = { ja: ["japanese"] };
+
 function head(frame: Frame): string {
-  const { locale, path, title, description, facts } = frame;
+  const { locale, path, title, description, facts, sheets } = frame;
+  const { policy, style } = styleOf(["base", "frame", ...sheets, ...(LANGUAGE_SHEETS[locale.lang] ?? [])]);
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<meta http-equiv="Content-Security-Policy" content="${POLICY}">`,
+    `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}">`,
     `<link rel="canonical" href="${urlOf(locale, path)}">`,
@@ -51,7 +55,7 @@ function head(frame: Frame): string {
     ...sharing(frame),
     ...shareImage(locale),
     ...facts,
-    STYLE,
+    style,
   ].join("\n");
 }
 

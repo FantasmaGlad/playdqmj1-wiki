@@ -17,6 +17,7 @@ export const ABOUT_JA: About = {
     author: ["作者", "FantasmaGlad"],
     license: ["コードのライセンス", "MIT"],
   },
+  cover: "『ドラゴンクエストモンスターズ ジョーカー』のニンテンドーDS 用パッケージ画像。白い髪の主人公を、緑のスライムなど、ゲームのモンスターたちが囲んでいます。",
   state: "現在の状況",
   sites: {
     title: "サイト",

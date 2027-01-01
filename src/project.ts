@@ -10,7 +10,7 @@ import type { Progress } from "./progress.ts";
 import { rich } from "./rich.ts";
 import { breadcrumb, projectFacts } from "./structured.ts";
 
-export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "bf194a7841e314b5", counted: true } as const;
+export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "cc7b35c923d90830", counted: true } as const;
 
 const link = (href: string, label: string): string => `<a href="${href}">${escape(label)}</a>`;
 const paragraphs = (texts: readonly string[]): string => texts.map((text) => `<p>${escape(text)}</p>`).join("\n");
@@ -36,7 +36,10 @@ export function renderProject(locale: Locale, count: Progress): string {
 <h1>${escape(about.heading)}</h1>
 <p class="lead">${escape(about.lead)}</p>
 </div>
+<div class="game">
+<img src="/cover.webp" width="333" height="299" alt="${escape(about.cover)}">
 ${identity(about)}
+</div>
 ${section(state, `<ul class="progress">\n${progress.map((line) => `<li>${escape(line)}</li>`).join("\n")}\n</ul>`)}
 ${section(sites.title, table(sites.heads, services))}
 ${section(repositories.title, table(repositories.heads, code))}
@@ -45,5 +48,5 @@ ${section(limits.title, limits.texts.map((text) => `<p>${rich(locale, text, coun
 ${section(rights, paragraphs([footer.rights]))}
 <p>${link(MISTAKE, about.mistake)}</p>
 </main>`;
-  return renderFrame({ locale, path: PROJECT.path, title, description, facts: [breadcrumb(locale, PROJECT.path, about.heading), projectFacts(locale, PROJECT.path)], main });
+  return renderFrame({ locale, path: PROJECT.path, title, description, facts: [breadcrumb(locale, PROJECT.path, about.heading), projectFacts(locale, PROJECT.path)], sheets: ["content", "project"], main });
 }

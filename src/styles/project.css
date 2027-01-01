@@ -1,0 +1,5 @@
+.game { display: grid; gap: 1.5rem 2rem; align-items: start; }
+.game img { display: block; width: 15rem; height: auto; }
+@media (min-width: 40rem) {
+  .game { grid-template-columns: 15rem minmax(0, 1fr); }
+}

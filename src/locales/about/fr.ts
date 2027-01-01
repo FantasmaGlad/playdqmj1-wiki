@@ -17,6 +17,7 @@ export const ABOUT_FR: About = {
     author: ["Auteur", "FantasmaGlad"],
     license: ["Licence du code", "MIT"],
   },
+  cover: "Jaquette du boîtier Nintendo DS de Dragon Quest Monsters Joker. Le héros aux cheveux blancs se tient parmi des monstres du jeu, au-dessus d’un gluant vert.",
   state: "État du projet",
   sites: {
     title: "Sites",

@@ -17,6 +17,7 @@ export const ABOUT_EN: About = {
     author: ["Author", "FantasmaGlad"],
     license: ["License of the code", "MIT"],
   },
+  cover: "Cover of the Nintendo DS case of Dragon Quest Monsters Joker. The hero, with white hair, stands among monsters of the game, above a green slime.",
   state: "Where it stands",
   sites: {
     title: "Sites",

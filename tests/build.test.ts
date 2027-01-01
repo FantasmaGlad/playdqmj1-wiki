@@ -40,6 +40,15 @@ test("the published site is built from the real count, and the sample is asked f
   assert.equal(scripts.build, "node src/build.ts --source tests/progress.json");
 });
 
+test("the public count is refused under the one that the text is written for, and leaves the folder as it was", async () => {
+  const before = filesOf("dist/").map((name) => [name, statSync(new URL(`dist/${name}`, root)).mtimeMs]);
+  const count = JSON.stringify({ ...(JSON.parse(SAMPLE_TEXT) as object), proven: { functions: 525, bytes: 345 } });
+  const answered = `data:text/javascript,${encodeURIComponent(`globalThis.fetch = () => Promise.resolve(new Response(${JSON.stringify(count)}));`)}`;
+  const building = promisify(execFile)(process.execPath, ["--import", answered, fileURLToPath(new URL("src/build.ts", root))]);
+  await assert.rejects(building, ({ stderr }: Error & { stderr: string }) => stderr.includes("525 functions proven, the pages are written for 526"));
+  assert.deepEqual(filesOf("dist/").map((name) => [name, statSync(new URL(`dist/${name}`, root)).mtimeMs]), before);
+});
+
 test("the published folder holds each page at its address and nothing unexpected", () => {
   const pages = PAGES.map(({ locale, path, html }) => ({ file: `${pathOf(locale, path)}index.html`.slice(1), html }));
   for (const { file, html } of pages) assert.equal(published(file), html, file);

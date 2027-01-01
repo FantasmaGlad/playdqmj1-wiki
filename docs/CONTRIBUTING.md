@@ -14,7 +14,7 @@ pnpm run build
 
 The tests measure the pages in Chrome: `google-chrome`, or the program that the variable `CHROME` names.
 
-`pnpm run build` takes the number of functions in C from `tests/progress.json`, a sample. The published site is built every day by `node src/build.ts`, which reads that number from [reverse.dqmj1.wiki/progress.json](https://reverse.dqmj1.wiki/progress.json). When it cannot, the build fails and the published site stays as it is.
+`pnpm run build` takes the number of functions in C from `tests/progress.json`, a sample. The published site is built every day by `node src/build.ts`, which reads that number from [reverse.dqmj1.wiki/progress.json](https://reverse.dqmj1.wiki/progress.json). When it cannot, or when fewer functions are proven than the text of the pages says, the build fails and the published site stays as it is.
 
 `src/styles/` has a sheet for each role: the elements, the frame of a page, its content, and what belongs to one page or to one language. A page carries in itself the sheets of its kind and no other, and a test refuses a selector that reaches no page.
 

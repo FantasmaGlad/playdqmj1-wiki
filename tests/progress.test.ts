@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_LOCALE, LOCALES } from "../src/locales/index.ts";
 import { dayOf, VIEWS } from "../src/pages.ts";
-import { loadProgress, readProgress } from "../src/progress.ts";
+import { loadProgress, readProgress, requireClaims } from "../src/progress.ts";
 import { rich } from "../src/rich.ts";
 import { HOMES, mainOf, SAMPLE, SAMPLE_TEXT } from "./pages.ts";
 import { serve } from "./serve.ts";
@@ -50,6 +50,12 @@ test("a count of today is read, and one of tomorrow is refused", ({ mock }) => {
   mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-05-31T23:59:59Z") });
   assert.equal(readProgress(changed({ date: "2026-05-31" })).date, "2026-05-31");
   assert.throws(() => readProgress(changed({ date: "2026-06-01" })), /2026-06-01 is in the future/);
+});
+
+test("the count holds what the pages say: nearly every function of damage and effects is proven", () => {
+  const counted = (functions: number): string => changed({ in_c: { functions: 1234, bytes: 45_678 }, proven: { functions, bytes: 345 } });
+  assert.doesNotThrow(() => requireClaims(readProgress(counted(526))));
+  assert.throws(() => requireClaims(readProgress(counted(525))), /^Error: 525 functions proven, the pages are written for 526: change their text first$/);
 });
 
 test("the home page gives the count in figures of its language, with its day", () => {

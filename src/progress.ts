@@ -3,6 +3,7 @@ import { PROGRESS } from "./links.ts";
 
 const LONGEST = 4096;
 const WAIT = 20_000;
+const CLAIMED_PROVEN = 526;
 
 type Amount = { readonly functions: number; readonly bytes: number };
 export type Progress = { readonly date: string; readonly game: Amount; readonly in_c: Amount; readonly proven: Amount };
@@ -28,6 +29,10 @@ export function readProgress(text: string): Progress {
     admit(rising && Number(counts[3]) > 0, `${unit}: ${counts.slice(1).join(", ")} proven, in C and in the game`);
   }
   return { date, game, in_c, proven };
+}
+
+export function requireClaims({ proven }: Progress): void {
+  admit(proven.functions >= CLAIMED_PROVEN, `${proven.functions} functions proven, the pages are written for ${CLAIMED_PROVEN}: change their text first`);
 }
 
 async function download(source: string): Promise<string> {

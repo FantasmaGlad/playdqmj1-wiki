@@ -5,8 +5,8 @@ export const TOPICS_FR: Topics = {
     nav: "Décompilation",
     title: "Décompilation de DQMJ1 en C : état et méthode | PlayDQMJ1",
     description:
-      "Dragon Quest Monsters: Joker sur Nintendo DS, réécrit en C depuis son code machine : ce qui est fait, comment c’est vérifié, où est le code source.",
-    heading: "Décompilation de Dragon Quest Monsters: Joker",
+      "Dragon Quest Monsters Joker sur Nintendo DS, réécrit en C depuis son code machine : ce qui est fait, comment c’est vérifié, où est le code source.",
+    heading: "Décompilation de Dragon Quest Monsters Joker",
     lead: "Le code machine du jeu DS est réécrit en C, un langage que l’on peut lire, corriger et compiler. Une partie du jeu l’est déjà, et le code source est public.",
     sections: [
       {
@@ -47,8 +47,8 @@ export const TOPICS_FR: Topics = {
     nav: "En ligne",
     title: "DQMJ1 multijoueur en ligne : pas encore jouable | PlayDQMJ1",
     description:
-      "Les combats en ligne de Dragon Quest Monsters: Joker : ce que la Nintendo DS proposait avant la fermeture du service, et où en est le serveur de PlayDQMJ1.",
-    heading: "Multijoueur en ligne de Dragon Quest Monsters: Joker",
+      "Les combats en ligne de Dragon Quest Monsters Joker, ce que la Nintendo DS proposait avant la fermeture du service, et où en est le serveur de PlayDQMJ1.",
+    heading: "Multijoueur en ligne de Dragon Quest Monsters Joker",
     lead: "Aucun match en ligne n’est encore jouable avec PlayDQMJ1. Le serveur est écrit et tourne, mais le client ne s’y connecte pas.",
     sections: [
       {
@@ -90,8 +90,8 @@ export const TOPICS_FR: Topics = {
     nav: "Portage",
     title: "Portage de DQMJ1 sur PC et navigateur : l’état | PlayDQMJ1",
     description:
-      "Un nouveau moteur en Rust pour Dragon Quest Monsters: Joker, sur Linux, Windows, macOS et navigateur. Il montre les modèles et joue la musique, sans combat.",
-    heading: "Dragon Quest Monsters: Joker sur PC et dans le navigateur",
+      "Un nouveau moteur en Rust pour Dragon Quest Monsters Joker, sur Linux, Windows, macOS et navigateur. Il montre les modèles et joue la musique, sans combat.",
+    heading: "Dragon Quest Monsters Joker sur PC et dans le navigateur",
     lead: "PlayDQMJ1 est un nouveau moteur qui lit votre propre ROM, sur un ordinateur ou dans un navigateur. C’est aujourd’hui une visionneuse : elle ne permet pas de jouer au jeu.",
     sections: [
       {
@@ -132,8 +132,8 @@ export const TOPICS_FR: Topics = {
     nav: "Formats",
     title: "Formats de fichiers et outils pour DQMJ1 | PlayDQMJ1",
     description:
-      "Les formats de la ROM de Dragon Quest Monsters: Joker, modèles, textures, sons, tables, textes et sauvegardes, et les outils libres qui les lisent.",
-    heading: "Formats de fichiers de Dragon Quest Monsters: Joker",
+      "Les formats de la ROM de Dragon Quest Monsters Joker, modèles, textures, sons, tables, textes et sauvegardes, et les outils libres qui les lisent.",
+    heading: "Formats de fichiers de Dragon Quest Monsters Joker",
     lead: "La ROM mêle des formats communs à beaucoup de jeux Nintendo DS et d’autres qui lui sont propres. Une bibliothèque en Rust lit ceux de cette page, et des outils en ligne de commande sortent les fichiers de votre propre ROM.",
     sections: [
       {

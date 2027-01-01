@@ -10,10 +10,10 @@ export const EN: Locale = {
   skip: "Skip to the content",
   nav: { label: "Pages", project: "Project" },
   home: {
-    title: "PlayDQMJ1 | Dragon Quest Monsters: Joker in C and in Rust",
+    title: "PlayDQMJ1 | Dragon Quest Monsters Joker in C and in Rust",
     description:
-      "Decompilation of Dragon Quest Monsters: Joker (DQMJ1) in C, an engine in Rust for PC and browser, a server for online battles. No battle can be played yet.",
-    heading: "Rebuilding Dragon Quest Monsters: Joker, function by function",
+      "Decompilation of Dragon Quest Monsters Joker (DQMJ1) in C, an engine in Rust for PC and browser, a server for online battles. No battle can be played yet.",
+    heading: "Dragon Quest Monsters Joker, rebuilt function by function",
     steps: [
       ["Decompile.", "The code of the DS game is rewritten in C, then compared with the original."],
       ["Recompile.", "An engine in Rust is to follow the same rules, on the desktop and in the browser. For now it shows the models and plays the music."],
@@ -30,13 +30,13 @@ export const EN: Locale = {
     "Planned: battles, the solo game, online matches, replays.",
   ],
   missing: "This page does not exist.",
-  share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters: Joker", "Unofficial fan project"] },
+  share: { title: "PlayDQMJ1", lines: ["Dragon Quest Monsters Joker", "Unofficial fan project"] },
   about: ABOUT_EN,
   topics: TOPICS_EN,
   footer: {
     label: "Site map",
     rights:
-      "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters: Joker and its music belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO.",
+      "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters Joker and its music belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO.",
     game: { title: "Game", play: "Open the viewer", leaderboards: "Leaderboards", replays: "Replays", status: "Server status" },
     project: {
       title: "Project",

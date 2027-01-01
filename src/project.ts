@@ -8,7 +8,7 @@ import { pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { breadcrumb, projectFacts } from "./structured.ts";
 
-export const PROJECT = { path: PROJECT_PATH, changed: "2026-12-31", digest: "25201741a24e1d73", counted: false } as const;
+export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "4195a30a6ac66b9a", counted: false } as const;
 
 const link = (href: string, label: string): string => `<a href="${href}">${escape(label)}</a>`;
 const paragraphs = (texts: readonly string[]): string => texts.map((text) => `<p>${escape(text)}</p>`).join("\n");

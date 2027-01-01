@@ -10,10 +10,10 @@ import { breadcrumb, sourceCode } from "./structured.ts";
 type Entry = { readonly name: TopicName; readonly path: string; readonly changed: string; readonly digest: string; readonly counted: boolean };
 
 export const TOPICS: readonly Entry[] = [
-  { name: "decompilation", path: "/decompilation/", changed: "2026-12-31", digest: "df1ba816449f1cc4", counted: true },
-  { name: "multiplayer", path: "/multiplayer/", changed: "2026-12-31", digest: "24da2a0306ab8245", counted: false },
-  { name: "port", path: "/port/", changed: "2026-12-31", digest: "c00cf1165e15d8fe", counted: false },
-  { name: "formats", path: "/formats/", changed: "2026-12-31", digest: "784c335abef96918", counted: false },
+  { name: "decompilation", path: "/decompilation/", changed: "2027-01-01", digest: "166662f5f2a78ac7", counted: true },
+  { name: "multiplayer", path: "/multiplayer/", changed: "2027-01-01", digest: "9e2899b2a115bda5", counted: false },
+  { name: "port", path: "/port/", changed: "2027-01-01", digest: "06f8b2f262179a50", counted: false },
+  { name: "formats", path: "/formats/", changed: "2027-01-01", digest: "bddd6f6b5530eb98", counted: false },
 ];
 
 function contentOf({ rows, table: grid, texts = [], commands }: Section, write: (text: string) => string): string {

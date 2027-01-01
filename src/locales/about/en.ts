@@ -1,14 +1,14 @@
 import type { About } from "./text.ts";
 
 export const ABOUT_EN: About = {
-  title: "PlayDQMJ1 | About this Dragon Quest Monsters: Joker project",
+  title: "PlayDQMJ1 | About this Dragon Quest Monsters Joker project",
   description:
     "What PlayDQMJ1 is, what works today, its sites and repositories, how a release is checked, and whom the rights to the game belong to.",
   heading: "About PlayDQMJ1",
-  lead: "PlayDQMJ1 is an unofficial fan project that writes a new engine for Dragon Quest Monsters: Joker, reads your own ROM and documents the original code.",
-  names: { game: "Dragon Quest Monsters: Joker", others: ["ドラゴンクエストモンスターズ ジョーカー", "DQMJ"] },
+  lead: "PlayDQMJ1 is an unofficial fan project that writes a new engine for Dragon Quest Monsters Joker, reads your own ROM and documents the original code.",
+  names: { game: "Dragon Quest Monsters Joker", others: ["ドラゴンクエストモンスターズ ジョーカー", "DQMJ"] },
   identity: {
-    game: ["Game", "Dragon Quest Monsters: Joker, in Japanese ドラゴンクエストモンスターズ ジョーカー, often shortened to DQMJ"],
+    game: ["Game", "Dragon Quest Monsters Joker, in Japanese ドラゴンクエストモンスターズ ジョーカー, often shortened to DQMJ"],
     system: ["Original system", "Nintendo DS"],
     publisher: ["Publisher", "SQUARE ENIX"],
     runs: ["PlayDQMJ1 runs on", "Linux, Windows, macOS and in the browser"],

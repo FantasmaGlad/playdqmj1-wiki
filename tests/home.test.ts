@@ -10,9 +10,8 @@ const MOST_POSTER = 64 * 1024;
 const WHOLE = [[1920, 1080], [1440, 900], [1366, 768], [1280, 720]] as const;
 const SCROLLED = [[1024, 600], [768, 1024], [720, 450], [375, 812], [812, 375]] as const;
 const ADDRESSES = new Map(HOMES.map(({ locale, html }) => [pathOf(locale), html]));
-const PIECES = ["h1", ".lead", ".ways", ".forges", "video", ".parts", ".count"];
-type Box = Readonly<Record<"left" | "top" | "right" | "bottom", number>>;
-type Shape = { readonly address: string; readonly height: number; readonly footer: number; readonly boxes: readonly Box[] };
+type Box = Readonly<Record<"left" | "top" | "right" | "bottom", number>> & { readonly piece: string };
+type Shape = { readonly address: string; readonly height: number; readonly footer: number; readonly rows: number; readonly boxes: readonly Box[] };
 
 test("the home page says what the project is, leads to the decompilation, to the viewer and to both forges, then shows the viewer, the three parts and the count", () => {
   for (const { locale, html } of HOMES) {
@@ -67,19 +66,22 @@ const shapes = (sizes: readonly (readonly [number, number])[]): Promise<Shape[]>
   framed(ADDRESSES, [...ADDRESSES.keys()].flatMap((address) => sizes.map(([width, height]) => ({ address, width, height }))), `(frame) => {
   const { document: page, innerHeight: height } = frame.contentWindow;
   const box = (name) => page.querySelector(name).getBoundingClientRect().toJSON();
-  return { address: frame.getAttribute("src"), height, footer: box("footer").top, boxes: ${JSON.stringify(PIECES)}.map(box) };
+  return { address: frame.getAttribute("src"), height, footer: box("footer").top, rows: new Set([...page.querySelectorAll(".parts li")].map((part) => part.getBoundingClientRect().top)).size, boxes: ["h1", ".lead", ".ways", ".forges", "video", ".parts", ".count"].map((piece) => ({ piece, ...box(piece) })) };
 }`);
 
-function apart({ address, height, footer, boxes }: Shape): void {
+const videoOf = ({ address, boxes }: Shape): Box => boxes.find(({ piece }) => piece === "video") ?? assert.fail(address);
+
+function apart(shape: Shape): void {
+  const { address, height, footer, boxes } = shape;
   const where = `${address} ${height} high`;
   for (const [rank, one] of boxes.entries()) {
-    assert.ok(one.bottom > one.top && one.bottom <= footer, `${where}: ${PIECES[rank]} ends at ${one.bottom}, the footer starts at ${footer}`);
+    assert.ok(one.bottom > one.top && one.bottom <= footer, `${where}: ${one.piece} ends at ${one.bottom}, the footer starts at ${footer}`);
     for (const [next, other] of boxes.entries()) {
       const over = next > rank && one.left < other.right && other.left < one.right && one.top < other.bottom && other.top < one.bottom;
-      assert.ok(!over, `${where}: ${PIECES[rank]} and ${PIECES[next]} overlap`);
+      assert.ok(!over, `${where}: ${one.piece} and ${other.piece} overlap`);
     }
   }
-  const { left, top, right, bottom } = boxes[PIECES.indexOf("video")] ?? assert.fail(where);
+  const { left, top, right, bottom } = videoOf(shape);
   assert.ok(Math.abs((right - left) / (bottom - top) - 16 / 9) < 0.01, `${where}: the video has lost its shape`);
   assert.ok(bottom - top <= height, `${where}: the video is taller than the screen`);
 }
@@ -90,8 +92,10 @@ test("the first screen of a computer holds the whole home page, and the footer s
   for (const shape of measures) {
     apart(shape);
     assert.ok(Math.abs(shape.footer - shape.height) < 1, `${shape.address}: the footer starts at ${shape.footer} on ${shape.height}`);
-    const [title, video] = [shape.boxes[0], shape.boxes[PIECES.indexOf("video")]];
-    assert.ok(title !== undefined && video !== undefined && video.left >= title.right, `${shape.address}: the video is beside the text`);
+    const [title, video] = [shape.boxes[0] ?? assert.fail(shape.address), videoOf(shape)];
+    assert.ok(video.left >= title.right, `${shape.address}: the video is beside the text`);
+    assert.ok(video.right - video.left >= 0.8 * (title.right - title.left), `${shape.address}: the video fills its column`);
+    assert.equal(shape.rows, 1, `${shape.address}: the three parts are side by side`);
   }
 });
 
@@ -102,6 +106,6 @@ test("on a smaller screen the home page scrolls, whole and in the order of its r
     apart(shape);
     assert.ok(shape.footer >= shape.height - 1);
     const tops = shape.boxes.map(({ top }) => top);
-    if ((shape.boxes[PIECES.indexOf("video")]?.left ?? 0) < (shape.boxes[0]?.right ?? 0)) assert.deepEqual(tops, tops.toSorted((one, other) => one - other), shape.address);
+    if (videoOf(shape).left < (shape.boxes[0]?.right ?? 0)) assert.deepEqual(tops, tops.toSorted((one, other) => one - other), shape.address);
   }
 });

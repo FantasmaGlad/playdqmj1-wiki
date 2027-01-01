@@ -53,11 +53,11 @@ test("a count of today is read, and one of tomorrow is refused", ({ mock }) => {
 });
 
 test("the home page gives the count in figures of its language, with its day", () => {
-  const texts = HOMES.map(({ html }) => /<\/ol>\n<p>(.+)<\/p>/.exec(mainOf(html))?.[1]?.replaceAll(/\s/g, " "));
+  const texts = HOMES.map(({ html }) => /<\/ul>\n<p>(.+)<\/p>/.exec(mainOf(html))?.[1]?.replaceAll(/\s/g, " "));
   assert.deepEqual(texts, [
-    'In C as of <time datetime="2026-01-02">2 January 2026</time>: 1,234 of the 4,321 functions of the game.',
-    'En C au <time datetime="2026-01-02">2 janvier 2026</time> : 1 234 des 4 321 fonctions du jeu.',
-    '<time datetime="2026-01-02">2026年1月2日</time>時点で、ゲームの関数 4,321 個のうち 1,234 個を C で書き終えています。',
+    'As of <time datetime="2026-01-02">2 January 2026</time>, 1,234 of the game’s 4,321 functions are written in C, or 46% of its code.',
+    'Au <time datetime="2026-01-02">2 janvier 2026</time>, 1 234 des 4 321 fonctions du jeu sont écrites en C, soit 46 % de son code.',
+    '<time datetime="2026-01-02">2026年1月2日</time>時点で、ゲームの関数 4,321 個のうち 1,234 個（コード全体の 46%）を C で書き終えています。',
   ]);
   assert.deepEqual(
     LOCALES.map((locale) => rich(locale, "{day}", { ...SAMPLE, date: "2027-01-01" })),

@@ -10,22 +10,23 @@ export const FR: Locale = {
   skip: "Aller au contenu",
   nav: { label: "Pages", project: "Projet" },
   home: {
-    title: "PlayDQMJ1 | Dragon Quest Monsters Joker en C et en Rust",
+    title: "Projet fan Dragon Quest Monsters Joker (DQMJ1) | PlayDQMJ1",
     description:
-      "Décompilation de Dragon Quest Monsters Joker (DQMJ1) en C, moteur en Rust pour PC et navigateur, serveur multijoueur. Aucun combat n’est encore jouable.",
+      "Projet de fans sur Dragon Quest Monsters Joker (DQMJ1, Nintendo DS) : décompilation en C, visionneuse pour PC et navigateur. Aucun combat n’est encore jouable.",
     heading: "Dragon Quest Monsters Joker, reconstruit fonction par fonction",
-    steps: [
-      ["Décompiler.", "Le code du jeu DS est réécrit en C, puis comparé à l’original."],
-      ["Recompiler.", "Un moteur en Rust doit reprendre ces règles, sur ordinateur et dans le navigateur. Pour l’instant, il montre les modèles et joue la musique."],
-      ["Jouer ensemble.", "Un serveur au code ouvert, pour les combats en ligne, est écrit et tourne, mais le client ne s’y connecte pas. Aucun match n’est encore jouable."],
+    lead: "PlayDQMJ1 est un projet de fans non officiel autour de Dragon Quest Monsters Joker (DQMJ1), le jeu Nintendo DS sorti au Japon en 2006 où l’on recrute des monstres pour les synthétiser. Le but est d’y jouer sur PC et dans le navigateur, en solo comme en ligne. Aucun combat n’est encore jouable.",
+    parts: [
+      ["Le jeu en C", "Le programme de la DS est réécrit en C à partir de son code machine. Le module de combat est écrit en entier et reste à prouver. L’exploration et les menus viendront ensuite."],
+      ["Le moteur", "Un nouveau programme en Rust lit votre propre ROM, sur PC et dans le navigateur. Il montre les modèles et joue la musique."],
+      ["Le jeu en ligne", "Le serveur de matchs tourne, mais la visionneuse ne sait pas s’y connecter."],
     ],
-    count: "En C au {day} : {written} des {functions} fonctions du jeu.",
+    count: "Au {day}, {written} des {functions} fonctions du jeu sont écrites en C, soit {share} de son code.",
     decompilation: "Voir la décompilation",
     viewer: "Ouvrir la visionneuse",
     code: "Code source",
   },
   progress: [
-    "Marche : ouvre votre ROM, montre ses modèles, joue sa musique, réglages.",
+    "Fonctionne : ouvrir votre ROM, voir les modèles, écouter la musique, changer les réglages.",
     "Pas encore : combats, exploration, sauvegardes.",
     "Prévu : combats, jeu en solo, matchs en ligne, rediffusions.",
   ],

@@ -12,16 +12,17 @@ const MOST_BYTES = 10_240;
 const EVERY = [...PAGES.map(({ html }) => html), renderMissing()];
 const links = (html: string): string[] => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
 
-test("the home page says the three steps, then leads to the decompilation, to the viewer and to both forges", () => {
+test("the home page says what the project is and its three parts, then leads to the page of the decompilation, to the viewer and to both forges", () => {
   for (const { locale, html } of HOMES) {
     const main = mainOf(html);
-    const { heading, steps, decompilation, viewer, code } = locale.home;
-    assert.ok(main.includes(`<h1>${heading}</h1>`));
-    assert.equal(steps.length, 3);
-    assert.deepEqual([...main.matchAll(/<li><b>([^<]+)<\/b> ([^<]+)<\/li>/g)].map(([, name, text]) => [name, text]), steps);
+    const { heading, lead, parts, decompilation, viewer, code } = locale.home;
+    assert.ok(main.includes(`<h1>${heading}</h1>\n<p class="lead">${lead}</p>\n<ul class="parts">`));
+    assert.ok(lead.includes("DQMJ1") && locale.home.title.includes("DQMJ1"), locale.lang);
+    assert.equal(parts.length, 3);
+    assert.deepEqual([...main.matchAll(/<li><b>([^<]+)<\/b> ([^<]+)<\/li>/g)].map(([, name, text]) => [name, text]), parts);
     const ways = [...main.matchAll(/<a (?:class="(\w+)" )?href="([^"]+)">([^<]+)<\/a>/g)].map(([, ...way]) => way);
     assert.deepEqual(ways, [
-      ["main", `https://reverse.dqmj1.wiki${pathOf(locale)}`, decompilation],
+      ["main", pathOf(locale, "/decompilation/"), decompilation],
       [undefined, `https://play.dqmj1.wiki${pathOf(locale)}`, viewer],
     ]);
     const forges = main.slice(main.indexOf(`<ul class="forges" aria-label="${code}">`));
@@ -30,7 +31,7 @@ test("the home page says the three steps, then leads to the decompilation, to th
       ["https://github.com/FantasmaGlad/playdqmj1-decomp", "GitHub", "GitHub"],
       ["https://codeberg.org/FantasmaGlad/playdqmj1-decomp", "Codeberg", "Codeberg"],
     ]);
-    assert.ok(main.indexOf("</ol>") < main.indexOf("<a "));
+    assert.ok(main.indexOf("</ul>") < main.indexOf("<a "));
     for (const line of locale.progress) assert.ok(!html.includes(line), line);
   }
 });

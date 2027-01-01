@@ -20,8 +20,10 @@ export const leaves = (value: unknown): [string, string][] =>
 export function unseen(facts: object, html: string): string[] {
   const shown = plain(html.slice(html.indexOf("<body>")));
   const links = [...html.matchAll(/<(?:a|link) [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
+  const days = [...html.slice(html.indexOf("<body>")).matchAll(/<time datetime="([^"]+)">/g)].map(([, day = ""]) => day);
   return leaves(facts)
     .filter(([key]) => !["@context", "@type", "inLanguage"].includes(key))
+    .filter(([key, text]) => key !== "dateModified" || !days.includes(text))
     .filter(([, text]) => (text.startsWith("https://") ? !links.includes(text) && !links.includes(text.replace(SITE, "")) : !shown.includes(text)))
     .map(([, text]) => text);
 }

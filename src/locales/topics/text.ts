@@ -5,6 +5,7 @@ export type Section = {
   title: string;
   rows?: readonly (readonly [name: string, value: string])[];
   table?: { heads: readonly [string, string]; rows: readonly (readonly [string, string])[] };
+  dataset?: string;
   texts?: readonly string[];
   commands?: readonly string[];
 };

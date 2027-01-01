@@ -37,7 +37,7 @@ export const ABOUT_FR: About = {
       "playdqmj1-core": "Formats, combats et protocole",
       "playdqmj1-server": "Serveur PvP et API publique",
       "playdqmj1-web": "Page de la visionneuse et portail public",
-      "playdqmj1-music": "Atelier de musique",
+      "playdqmj1-music": "Éditeur de musique",
       "playdqmj1-reverse": "Outils de la ROM, carte des fonctions, banc de comparaison",
       "playdqmj1-decomp": "Le jeu en C, et le site qui en montre l’avancement",
       "playdqmj1-packages": "Dépôts signés APT, DNF, Zypper et pacman",

@@ -156,7 +156,7 @@ export const TOPICS_FR: Topics = {
         rows: [
           ["Fichiers de la ROM", "[dqmj1-extract](tools) les écrit tous dans un dossier"],
           ["Rencontres, compétences, événements", "Modifiables avec [DQMJ1 ROM Editor](romEditor), sur une ROM nord-américaine ou japonaise"],
-          ["Musique", "L’[atelier de musique](music) exporte un morceau dans les formats du jeu, sans le mettre dans une ROM"],
+          ["Musique", "L’[éditeur de musique](music) exporte un morceau dans les formats du jeu, sans le mettre dans une ROM"],
           ["Modèles, textures", "PlayDQMJ1 les lit, mais n’a pas d’outil pour les remplacer"],
         ],
       },

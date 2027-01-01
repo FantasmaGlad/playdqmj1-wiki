@@ -20,6 +20,7 @@ export const EN: Locale = {
       ["The engine", "A new program in Rust reads your own ROM, on PC and in the browser. It shows the models and plays the music."],
       ["Online play", "The match server is running, but the viewer cannot connect to it."],
     ],
+    video: "Video of the PlayDQMJ1 viewer, 14 seconds without sound. The blue slime of the game turns on a black background, with the F3 panel of measurements on the left. The settings menu opens, then closes.",
     count: "As of {day}, {written} of the game’s {functions} functions are written in C, or {share} of its code.",
     decompilation: "See the decompilation",
     viewer: "Open the viewer",

@@ -14,6 +14,7 @@ export type Locale = {
     heading: string;
     lead: string;
     parts: readonly (readonly [name: string, text: string])[];
+    video: string;
     count: string;
     decompilation: string;
     viewer: string;

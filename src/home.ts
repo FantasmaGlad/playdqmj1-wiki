@@ -8,12 +8,12 @@ import type { Progress } from "./progress.ts";
 import { rich } from "./rich.ts";
 import { siteName } from "./structured.ts";
 
-export const HOME = { path: "/", changed: "2027-01-01", digest: "412ad0a3829fff45", counted: true } as const;
+export const HOME = { path: "/", changed: "2027-01-01", digest: "13bb6fb031a2c24b", counted: true } as const;
 
 const forge = (name: string, href: string, logo: string): string => `<li><a href="${href}" aria-label="${name}" title="${name}">${logo}</a></li>`;
 
 export function renderHome(locale: Locale, progress: Progress): string {
-  const { title, description, heading, lead, parts, decompilation, viewer, code } = locale.home;
+  const { title, description, heading, lead, parts, video, decompilation, viewer, code } = locale.home;
   const facts = locale === DEFAULT_LOCALE ? [siteName()] : [];
   const main = `<main id="content" class="home">
 <h1>${escape(heading)}</h1>
@@ -27,6 +27,7 @@ ${parts.map(([name, text]) => `<li><b>${escape(name)}</b> ${escape(text)}</li>`)
 ${forge("GitHub", DECOMPILATION, GITHUB)}
 ${forge("Codeberg", DECOMPILATION_COPY, CODEBERG)}
 </ul>
+<video src="/viewer.mp4" poster="/viewer.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="${escape(video)}"></video>
 </main>`;
   return renderFrame({ locale, path: HOME.path, title, description, facts, main });
 }

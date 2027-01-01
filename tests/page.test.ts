@@ -9,6 +9,8 @@ import { renderMissing } from "../src/missing.ts";
 import { HOMES, mainOf, PAGES } from "./pages.ts";
 
 const MOST_BYTES = 10_240;
+const MOST_VIDEO = 256 * 1024;
+const MOST_POSTER = 64 * 1024;
 const EVERY = [...PAGES.map(({ html }) => html), renderMissing()];
 const links = (html: string): string[] => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href = ""]) => href);
 
@@ -107,14 +109,41 @@ test("the cover is the picture that was drawn from the one of the readme", () =>
   assert.equal(createHash("sha256").update(picture).digest("hex"), "28870c0d887aee5d2c8747fc40148443aadc16252c0242c45f80d88b23c3e490");
 });
 
-test("a page needs nothing but its icon and the cover, runs no script and allows its own style only", () => {
+test("the video of the viewer waits for the reader, keeps its place and says what it shows", () => {
+  for (const { locale, html } of HOMES) {
+    const videos = [...mainOf(html).matchAll(/<video ([^>]*)><\/video>/g)].map(([, attributes]) => attributes);
+    assert.deepEqual(videos, [`src="/viewer.mp4" poster="/viewer.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="${locale.home.video}"`]);
+    assert.ok(!html.includes("autoplay"));
+    assert.ok(html.includes("video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;"));
+  }
+});
+
+test("the video is silent, starts before it is whole, has the shape of its poster, and both stay light", () => {
+  const video = readFileSync(new URL("../public/viewer.mp4", import.meta.url));
+  const poster = readFileSync(new URL("../public/viewer.webp", import.meta.url));
+  assert.ok(video.length <= MOST_VIDEO, `${video.length} bytes`);
+  assert.ok(poster.length <= MOST_POSTER, `${poster.length} bytes`);
+  assert.equal(video.toString("latin1", 4, 8), "ftyp");
+  const index = video.indexOf("moov");
+  assert.ok(index > 0 && index < video.indexOf("mdat"), "the index comes first");
+  assert.ok(video.includes("vide") && !video.includes("soun"), "a picture track and no sound track");
+  const track = video.indexOf("avc1", index);
+  assert.deepEqual([video.readUInt16BE(track + 28), video.readUInt16BE(track + 30)], [1280, 720]);
+  assert.equal(poster.toString("latin1", 0, 4) + poster.toString("latin1", 8, 16), "RIFFWEBPVP8 ");
+  const [width, height] = [poster.readUInt16LE(26) & 0x3fff, poster.readUInt16LE(28) & 0x3fff];
+  assert.deepEqual([width, height, width * 9], [1472, 828, height * 16]);
+});
+
+test("a page needs nothing but its icon and the cover, the home page its video too, and a page runs no script and allows its own style only", () => {
+  const homes = HOMES.map(({ html }) => html);
   for (const html of EVERY) {
-    assert.deepEqual(html.replaceAll(/<script type="application\/ld\+json">/g, "").match(/<script|<iframe|<img|\ssrc=|@import|image-set|url\((?!#)[^)]*\)/g), ['url("/cover.webp")']);
+    const video = homes.includes(html) ? ["<video", ' src="/viewer.mp4"', ' poster="/viewer.webp"'] : [];
+    assert.deepEqual(html.replaceAll(/<script type="application\/ld\+json">/g, "").match(/<script|<iframe|<img|<video|<audio|<source|<object|<embed|\s(?:src|srcset|poster)=(?:"[^"]*")?|@import|image-set|url\((?!#)[^)]*\)/g), ['url("/cover.webp")', ...video]);
     const related = [...html.matchAll(/<link rel="([^"]+)"/g)].map(([, kind]) => kind);
     assert.deepEqual(related.filter((kind) => !["canonical", "alternate", "icon"].includes(kind ?? "")), []);
     const style = /<style>([^]*?)<\/style>/.exec(html)?.[1] ?? "";
     const digest = createHash("sha256").update(style).digest("base64");
-    const policy = `default-src 'none'; style-src 'sha256-${digest}'; img-src 'self'; base-uri 'none'; form-action 'none'`;
+    const policy = `default-src 'none'; style-src 'sha256-${digest}'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'`;
     assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy" content="${policy}">`));
     assert.ok(html.indexOf("Content-Security-Policy") < html.indexOf("<style>"));
     assert.doesNotMatch(html, / style="/);

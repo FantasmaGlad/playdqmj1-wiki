@@ -43,6 +43,7 @@ h2 { margin-bottom: 0.75rem; font-size: 1.375rem; line-height: 1.25; }
 .home { gap: 1.5rem; align-content: center; }
 .parts { display: grid; gap: 0.75rem; }
 .parts b { display: block; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 .ways { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .ways a { padding: 0.625rem 1.25rem; border: 1px solid var(--ink); border-radius: 0.25rem; text-decoration: none; }
 .ways a:hover { text-decoration: underline; }

@@ -1,27 +1,30 @@
 import { escape } from "./escape.ts";
 import { renderFrame } from "./frame.ts";
 import { section, table, terms } from "./html.ts";
-import { LICENSE, MISTAKE, PACKAGES, PROJECT_PATH, repositoryOf, SECURITY, SERVICES } from "./links.ts";
+import { AUTHOR, LICENSE, MISTAKE, PACKAGES, PROJECT_PATH, repositoryOf, SECURITY, SERVICES } from "./links.ts";
 import type { About } from "./locales/about/text.ts";
 import { REPOSITORIES } from "./locales/about/text.ts";
 import { pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
+import type { Progress } from "./progress.ts";
+import { rich } from "./rich.ts";
 import { breadcrumb, projectFacts } from "./structured.ts";
 
-export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "4195a30a6ac66b9a", counted: false } as const;
+export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "bf194a7841e314b5", counted: true } as const;
 
 const link = (href: string, label: string): string => `<a href="${href}">${escape(label)}</a>`;
 const paragraphs = (texts: readonly string[]): string => texts.map((text) => `<p>${escape(text)}</p>`).join("\n");
 
-function identity({ identity: { game, system, publisher, runs, written, license } }: About): string {
+function identity({ identity: { game, system, publisher, kind, runs, written, author, license } }: About): string {
   const rows = [
-    ...[game, system, publisher, runs, written].map(([name, value]) => [name, escape(value)] as const),
+    ...[game, system, publisher, kind, runs, written].map(([name, value]) => [name, escape(value)] as const),
+    [author[0], link(AUTHOR.url, author[1])] as const,
     [license[0], link(LICENSE, license[1])] as const,
   ];
   return terms(rows);
 }
 
-export function renderProject(locale: Locale): string {
+export function renderProject(locale: Locale, count: Progress): string {
   const { about, progress, footer } = locale;
   const { title, description, state, sites, repositories, checks, limits, rights } = about;
   const home = pathOf(locale);
@@ -38,7 +41,7 @@ ${section(state, `<ul class="progress">\n${progress.map((line) => `<li>${escape(
 ${section(sites.title, table(sites.heads, services))}
 ${section(repositories.title, table(repositories.heads, code))}
 ${section(checks.title, `${paragraphs(checks.texts)}\n${proofs}`)}
-${section(limits.title, paragraphs(limits.texts))}
+${section(limits.title, limits.texts.map((text) => `<p>${rich(locale, text, count)}</p>`).join("\n"))}
 ${section(rights, paragraphs([footer.rights]))}
 <p>${link(MISTAKE, about.mistake)}</p>
 </main>`;

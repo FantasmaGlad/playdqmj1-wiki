@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "../src/locales/index.ts"
 import type { Locale } from "../src/locales/text.ts";
 import { TOPIC_NAMES, type TopicName } from "../src/locales/topics/text.ts";
 import { rich } from "../src/rich.ts";
+import { EUROPEAN_ROM } from "../src/rom.ts";
 import { factsOf, mainOf, PAGES, plain, SAMPLE, unseen } from "./pages.ts";
 
 const htmlOf = (locale: Locale, name: TopicName): string => PAGES.find((page) => page.locale === locale && page.path === `/${name}/`)?.html ?? assert.fail(name);
@@ -36,7 +37,8 @@ test("a topic shows each text of its language", () => {
       const main = mainOf(htmlOf(locale, name));
       assert.ok(main.includes(`<h1>${heading}</h1>\n<p class="lead">${lead}</p>`), name);
       assert.deepEqual([...main.matchAll(/<h2>([^<]+)<\/h2>/g)].map(([, title]) => title), sections.map(({ title }) => title));
-      for (const { rows = [], table, texts = [], commands = [] } of sections) {
+      for (const { rows = [], table, dataset = "", texts = [], commands = [] } of sections) {
+        assert.ok(main.includes(dataset), dataset);
         for (const [term, value] of rows) assert.ok(main.includes(`<div><dt>${term}</dt><dd>${rich(locale, value, SAMPLE)}</dd></div>`), term);
         for (const cells of table?.rows ?? []) assert.ok(cells.every((cell) => main.includes(`>${rich(locale, cell, SAMPLE)}</`)), cells[0]);
         for (const text of texts) assert.ok(main.includes(`<p>${rich(locale, text, SAMPLE)}</p>`), text);
@@ -57,10 +59,32 @@ test("the port gives the state of the game in the words of every site", () => {
 test("the structured data of the decompilation says nothing that the page does not show", () => {
   for (const locale of LOCALES) {
     const html = htmlOf(locale, "decompilation");
-    const [trail, facts, ...others] = factsOf(html);
-    assert.ok(trail !== undefined && facts !== undefined && others.length === 0);
-    assert.equal((facts as Record<string, unknown>)["@type"], "SoftwareSourceCode");
-    assert.deepEqual(unseen(facts, html), [], locale.lang);
+    const [trail, code, data, ...others] = factsOf(html) as Record<string, unknown>[];
+    assert.ok(trail !== undefined && code !== undefined && data !== undefined && others.length === 0);
+    assert.deepEqual([code["@type"], data["@type"]], ["SoftwareSourceCode", "Dataset"]);
+    for (const facts of [code, data]) assert.deepEqual(unseen(facts, html), [], locale.lang);
+    assert.deepEqual(unseen({ ...data, dateModified: "2026-01-03" }, html), ["2026-01-03"]);
+  }
+});
+
+test("the data of the decompilation has its file, its day, its license and a description that search engines accept", () => {
+  for (const locale of LOCALES) {
+    const data = factsOf(htmlOf(locale, "decompilation"))[2] as Record<string, unknown>;
+    assert.equal(data["dateModified"], SAMPLE.date);
+    assert.equal(data["license"], "https://github.com/FantasmaGlad/playdqmj1-decomp/blob/main/LICENSE");
+    assert.deepEqual(data["distribution"], { "@type": "DataDownload", encodingFormat: "JSON", contentUrl: "https://reverse.dqmj1.wiki/progress.json" });
+    const { length } = String(data["description"]);
+    assert.ok(length >= 50 && length <= 5000, `${locale.lang}: ${length}`);
+  }
+});
+
+test("the page of the decompilation gives both digests of the ROM whole", () => {
+  assert.deepEqual(EUROPEAN_ROM, {
+    sha1: "ac92cb26f38c8117c3a898a7b8bc5bce73007d2c",
+    sha256: "9c6295eb95cdb72618dae45019b3aa02aa926f74368b2f79eaaa0d6e728368a7",
+  });
+  for (const locale of LOCALES) {
+    for (const digest of Object.values(EUROPEAN_ROM)) assert.ok(mainOf(htmlOf(locale, "decompilation")).includes(`<dd><code>${digest}</code></dd>`), locale.lang);
   }
 });
 

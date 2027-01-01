@@ -17,6 +17,16 @@ test("the structured data of the project says nothing that the page does not sho
   }
 });
 
+test("the project names its author, its kind and where to install it, as the page does", () => {
+  for (const { locale, html } of PROJECTS) {
+    const { mainEntity } = factsOf(html)[1] as { mainEntity: Record<string, unknown> };
+    assert.equal(mainEntity["@type"], "SoftwareApplication");
+    assert.deepEqual(mainEntity["author"], { "@type": "Person", name: "FantasmaGlad", url: "https://github.com/FantasmaGlad" });
+    assert.equal(mainEntity["applicationCategory"], locale.about.identity.kind[1]);
+    assert.equal(mainEntity["downloadUrl"], `https://packages.dqmj1.wiki${pathOf(locale)}`);
+  }
+});
+
 test("the page of the project gives the state of the game in the words of every site", () => {
   for (const { locale, html } of PROJECTS) {
     const lines = (page: string): string[] => [...mainOf(page).matchAll(/<li>([^<]+)<\/li>/g)].map(([, line = ""]) => line);
@@ -29,6 +39,7 @@ test("the page of the project leads to the five other sites, to each repository 
     const targets = [...mainOf(html).matchAll(/<a href="([^"]+)">/g)].map(([, href]) => href);
     const site = (name: string): string => `https://${name}.dqmj1.wiki${pathOf(locale)}`;
     assert.deepEqual(targets, [
+      "https://github.com/FantasmaGlad",
       "https://github.com/FantasmaGlad/playdqmj1-client/blob/main/LICENSE",
       ...["play", "music", "reverse", "packages", "security"].map(site),
       ...REPOSITORIES.map((name) => `https://github.com/FantasmaGlad/${name}`),

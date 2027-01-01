@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
-import { ROM_MAP } from "./links.ts";
+import { PROGRESS } from "./links.ts";
 
-const PROGRESS = `${ROM_MAP}/progress.json`;
 const LONGEST = 4096;
 const WAIT = 20_000;
 

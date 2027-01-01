@@ -4,6 +4,7 @@ import { pathOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { TOPIC_NAMES } from "./locales/topics/text.ts";
 import type { Progress } from "./progress.ts";
+import { EUROPEAN_ROM } from "./rom.ts";
 
 const amountIn = ({ lang }: Locale, value: number): string => new Intl.NumberFormat(lang).format(value);
 const shareIn = ({ lang }: Locale, part: number, whole: number): string =>
@@ -24,6 +25,7 @@ function hrefOf(locale: Locale, name: string): string {
 
 export function rich(locale: Locale, sentence: string, { date, game, in_c, proven }: Progress): string {
   const values: Record<string, string> = {
+    ...EUROPEAN_ROM,
     written: amountIn(locale, in_c.functions),
     functions: amountIn(locale, game.functions),
     proven: amountIn(locale, proven.functions),

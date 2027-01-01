@@ -25,7 +25,7 @@ export type About = {
   heading: string;
   lead: string;
   names: { game: string; others: readonly string[] };
-  identity: { game: Row; system: Row; publisher: Row; runs: Row; written: Row; license: Row };
+  identity: { game: Row; system: Row; publisher: Row; kind: Row; runs: Row; written: Row; author: Row; license: Row };
   state: string;
   sites: { title: string; heads: Row; uses: Record<keyof typeof SERVICES, string> };
   repositories: { title: string; heads: Row; content: Record<(typeof REPOSITORIES)[number], string> };

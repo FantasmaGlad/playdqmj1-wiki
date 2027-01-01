@@ -12,7 +12,9 @@ export type Locale = {
     title: string;
     description: string;
     heading: string;
-    steps: readonly (readonly [name: string, text: string])[];
+    lead: string;
+    parts: readonly (readonly [name: string, text: string])[];
+    video: string;
     count: string;
     decompilation: string;
     viewer: string;

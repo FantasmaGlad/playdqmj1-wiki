@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { pathOf } from "../src/locales/index.ts";
-import { PAGES, SAMPLE_TEXT } from "./pages.ts";
+import { PAGES } from "./pages.ts";
+import { ANSWERING_MODULE } from "./serve.ts";
 
 const SITE = "files/dqmj1.wiki";
 const SECURITY = "files/security.dqmj1.wiki";
@@ -78,8 +79,8 @@ function prepare(): void {
 prepare();
 
 function check(): { status: number | null; output: string } {
-  const answer = `globalThis.fetch = (address) => Promise.resolve(new Response(address === "https://dqmj1.wiki/progress.json" ? ${JSON.stringify(SAMPLE_TEXT)} : ""));`;
-  const env = { ...process.env, LC_ALL: "C", PATH: `${tools}:${process.env["PATH"]}`, SERVED: served, GPG: gpg, NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(answer)}` };
+  const answers = { ANSWERED: "https://dqmj1.wiki/progress.json", ANSWER: join(copy, "tests/progress.json"), NODE_OPTIONS: `--import=${ANSWERING_MODULE}` };
+  const env = { ...process.env, ...answers, LC_ALL: "C", PATH: `${tools}:${process.env["PATH"]}`, SERVED: served, GPG: gpg };
   const { status, stdout, stderr } = spawnSync("bash", [join(copy, "scripts/check-published.sh")], { env, encoding: "utf8" });
   return { status, output: `${stdout}${stderr}`.trim() };
 }

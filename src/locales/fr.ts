@@ -13,7 +13,7 @@ export const FR: Locale = {
     title: "PlayDQMJ1 | Dragon Quest Monsters Joker en C et en Rust",
     description:
       "Décompilation de Dragon Quest Monsters Joker (DQMJ1) en C, moteur en Rust pour PC et navigateur, serveur multijoueur. Aucun combat n’est encore jouable.",
-    heading: "Dragon Quest Monsters Joker, rouvert fonction par fonction",
+    heading: "Dragon Quest Monsters Joker, reconstruit fonction par fonction",
     steps: [
       ["Décompiler.", "Le code du jeu DS est réécrit en C, puis comparé à l’original."],
       ["Recompiler.", "Un moteur en Rust doit reprendre ces règles, sur ordinateur et dans le navigateur. Pour l’instant, il montre les modèles et joue la musique."],

@@ -39,7 +39,8 @@ mapfile -t addresses < <(grep --only-matching '<loc>[^<]*' "$root/dist/sitemap.x
 [ "${#addresses[@]}" -gt 0 ]
 for address in "${addresses[@]}"; do
   page="$root/dist${address#"$SITE"}index.html"
-  fetch "$address" --dump-header "$work/headers" -o "$work/page"
+  fetch "$address" --dump-header "$work/answers" -o "$work/page"
+  awk '/^HTTP\// { last = "" } { last = last $0 "\n" } END { printf "%s", last }' "$work/answers" > "$work/headers"
   cmp "$work/page" "$page"
   for header in "strict-transport-security: max-age=" "x-content-type-options: nosniff" "content-security-policy: frame-ancestors 'none'"; do
     grep --quiet --ignore-case --fixed-strings "$header" "$work/headers" || { echo "$address has no header $header" >&2 && exit 1; }

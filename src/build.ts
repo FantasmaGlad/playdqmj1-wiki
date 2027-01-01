@@ -5,12 +5,13 @@ import { robots, sitemap } from "./crawlers.ts";
 import { LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import { renderMissing } from "./missing.ts";
 import { dayOf, VIEWS } from "./pages.ts";
-import { loadProgress } from "./progress.ts";
+import { loadProgress, requireClaims } from "./progress.ts";
 
 const root = join(import.meta.dirname, "..");
 const output = join(root, "dist");
 const { values } = parseArgs({ options: { source: { type: "string" } } });
 const { text, progress } = await loadProgress(values.source);
+if (values.source === undefined) requireClaims(progress);
 
 rmSync(output, { recursive: true, force: true });
 cpSync(join(root, "public"), output, { recursive: true });

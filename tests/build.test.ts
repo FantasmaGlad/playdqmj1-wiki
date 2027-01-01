@@ -1,15 +1,17 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { robots } from "../src/crawlers.ts";
-import { SITE } from "../src/links.ts";
+import { PROGRESS, SITE } from "../src/links.ts";
 import { pathOf, urlOf } from "../src/locales/index.ts";
 import { renderMissing } from "../src/missing.ts";
 import { PAGES, SAMPLE_TEXT } from "./pages.ts";
-import { serve } from "./serve.ts";
+import { ANSWERING_MODULE, serve } from "./serve.ts";
 
 const root = new URL("../", import.meta.url);
 const filesOf = (folder: string): string[] =>
@@ -38,6 +40,19 @@ test("the published site is built from the real count, and the sample is asked f
   assert.deepEqual(publication.match(/^.*(?:src\/build\.ts|run build).*$/gm), ["      - run: node src/build.ts"]);
   const { scripts } = JSON.parse(readFileSync(new URL("package.json", root), "utf8")) as { scripts: { build: string } };
   assert.equal(scripts.build, "node src/build.ts --source tests/progress.json");
+});
+
+test("the public count is refused under the one that the text is written for, and leaves the folder as it was", async (t) => {
+  const before = filesOf("dist/").map((name) => [name, statSync(new URL(`dist/${name}`, root)).mtimeMs]);
+  const work = mkdtempSync(join(tmpdir(), "build-"));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const count = JSON.stringify({ ...(JSON.parse(SAMPLE_TEXT) as object), proven: { functions: 525, bytes: 345 } });
+  const answer = join(work, "progress.json");
+  writeFileSync(answer, count);
+  const env = { ...process.env, ANSWERED: PROGRESS, ANSWER: answer };
+  const building = promisify(execFile)(process.execPath, ["--import", ANSWERING_MODULE, fileURLToPath(new URL("src/build.ts", root))], { env });
+  await assert.rejects(building, ({ stderr }: Error & { stderr: string }) => stderr.includes("525 functions proven, the pages are written for 526"));
+  assert.deepEqual(filesOf("dist/").map((name) => [name, statSync(new URL(`dist/${name}`, root)).mtimeMs]), before);
 });
 
 test("the published folder holds each page at its address and nothing unexpected", () => {

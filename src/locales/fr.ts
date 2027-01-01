@@ -16,7 +16,7 @@ export const FR: Locale = {
     heading: "Dragon Quest Monsters Joker, reconstruit fonction par fonction",
     lead: "PlayDQMJ1 est un projet de fans non officiel autour de Dragon Quest Monsters Joker (DQMJ1), le jeu Nintendo DS sorti au Japon en 2006 où l’on recrute des monstres pour les synthétiser. Le but est d’y jouer sur PC et dans le navigateur, en solo comme en ligne. Aucun combat n’est encore jouable.",
     parts: [
-      ["Le jeu en C", "Le programme de la DS est réécrit en C à partir de son code machine. Le module de combat est écrit en entier, et presque toutes ses fonctions de dégâts et d’effets sont prouvées égales à l’original. L’exploration et les menus viendront ensuite."],
+      ["Le jeu en C", "Le programme de la DS est réécrit en C à partir de son code machine. Le module de combat est écrit en entier. Dégâts et effets des compétences sont presque tous prouvés égaux à l’original, le reste du combat pas encore. L’exploration et les menus viendront ensuite."],
       ["Le moteur", "Un nouveau programme en Rust lit votre propre ROM, sur PC et dans le navigateur. Il montre les modèles et joue la musique."],
       ["Le jeu en ligne", "Le serveur de matchs tourne, mais la visionneuse ne sait pas s’y connecter."],
     ],

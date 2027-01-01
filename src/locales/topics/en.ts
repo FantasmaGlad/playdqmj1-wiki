@@ -7,7 +7,7 @@ export const TOPICS_EN: Topics = {
     description:
       "Dragon Quest Monsters Joker for the Nintendo DS, written back in C from its machine code. Progress, method, source code and the ROM it starts from.",
     heading: "Decompilation of Dragon Quest Monsters Joker",
-    lead: "PlayDQMJ1 is writing Dragon Quest Monsters Joker back in C, one function at a time, from the ARM code of the European ROM. The battle module is fully written, and nearly all its functions for damage and effects are proven equal to the original. The rest of the game is mostly raw decompiler output. The C can be read online and compiled without a ROM.",
+    lead: "PlayDQMJ1 is writing Dragon Quest Monsters Joker back in C, one function at a time, from the ARM code of the European ROM. The battle module is fully written. Nearly all its functions for damage and for the effects of skills are proven equal to the original, and the others remain to be proven. The rest of the game is mostly raw decompiler output. The C can be read online and compiled without a ROM.",
     sections: [
       {
         title: "Progress",

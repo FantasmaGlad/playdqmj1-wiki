@@ -7,7 +7,7 @@ export const TOPICS_FR: Topics = {
     description:
       "Dragon Quest Monsters Joker sur Nintendo DS, réécrit en C à partir de son code machine. Avancement, méthode, code source et ROM de départ.",
     heading: "Décompilation de Dragon Quest Monsters Joker",
-    lead: "PlayDQMJ1 réécrit Dragon Quest Monsters Joker en C, fonction par fonction, à partir du code ARM de la ROM européenne. Le module de combat est écrit en entier, et presque toutes ses fonctions de dégâts et d’effets sont prouvées égales à l’original. Le reste du jeu est surtout une sortie brute de décompilateur. Le C se lit en ligne et se compile sans ROM.",
+    lead: "PlayDQMJ1 réécrit Dragon Quest Monsters Joker en C, fonction par fonction, à partir du code ARM de la ROM européenne. Le module de combat est écrit en entier. Presque toutes ses fonctions pour les dégâts et les effets des compétences sont prouvées égales à l’original, et les autres restent à prouver. Le reste du jeu est surtout une sortie brute de décompilateur. Le C se lit en ligne et se compile sans ROM.",
     sections: [
       {
         title: "Avancement",

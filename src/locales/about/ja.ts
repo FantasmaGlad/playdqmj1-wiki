@@ -6,9 +6,9 @@ export const ABOUT_JA: About = {
     "PlayDQMJ1 とは何か、いま何ができるのか、サイトとリポジトリの一覧、リリースを検証する方法、ゲームの権利者について説明するページです。",
   heading: "PlayDQMJ1 について",
   lead: "PlayDQMJ1 は、ファンによる非公式のプロジェクトです。お持ちの ROM を読み込む『ドラゴンクエストモンスターズ ジョーカー』用の新しいエンジンを開発し、元のプログラムの解析結果を公開しています。",
-  names: { game: "ドラゴンクエストモンスターズ ジョーカー", others: ["Dragon Quest Monsters: Joker", "DQMJ"] },
+  names: { game: "ドラゴンクエストモンスターズ ジョーカー", others: ["Dragon Quest Monsters Joker", "DQMJ"] },
   identity: {
-    game: ["対象のゲーム", "ドラゴンクエストモンスターズ ジョーカー（略称 DQMJ、英語版の題名は Dragon Quest Monsters: Joker）"],
+    game: ["対象のゲーム", "ドラゴンクエストモンスターズ ジョーカー（略称 DQMJ、英語版の題名は Dragon Quest Monsters Joker）"],
     system: ["元の対応機種", "ニンテンドーDS"],
     publisher: ["発売元", "SQUARE ENIX"],
     runs: ["PlayDQMJ1 の動作環境", "Linux、Windows、macOS、ブラウザ"],

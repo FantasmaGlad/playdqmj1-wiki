@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="cover.png" width="240" alt="Jaquette de Dragon Quest Monsters: Joker">
+  <img src="cover.png" width="240" alt="Jaquette de Dragon Quest Monsters Joker">
 </p>
 
 <h1 align="center">playdqmj1-wiki</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  La page d'accueil de PlayDQMJ1, en anglais, en français et en japonais.
+  Dragon Quest Monsters Joker (Nintendo DS), site de PlayDQMJ1 : décompilation, portage, jeu en ligne et formats de fichiers, en anglais, en français et en japonais.
 </p>
 
 <p align="center">
@@ -47,4 +47,4 @@ Lisez d'abord le [guide de contribution](CONTRIBUTING.md) et le [code de conduit
 
 ## Licence
 
-MIT : [LICENSE](../LICENSE). Elle ne couvre ni la jaquette, ni l'icône du jeu, ni le jeu Dragon Quest Monsters: Joker : tous les droits sur eux, et sur la musique, appartiennent à ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX et SUGIYAMA KOBO. PlayDQMJ1 est un projet de fans non officiel, sans lien avec SQUARE ENIX. Les logos appartiennent à leurs propriétaires.
+MIT : [LICENSE](../LICENSE). Elle ne couvre ni la jaquette, ni l'icône du jeu, ni le jeu Dragon Quest Monsters Joker. Tous les droits sur eux, et sur la musique, appartiennent à ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX et SUGIYAMA KOBO. PlayDQMJ1 est un projet de fans non officiel, sans lien avec SQUARE ENIX. Les logos appartiennent à leurs propriétaires.

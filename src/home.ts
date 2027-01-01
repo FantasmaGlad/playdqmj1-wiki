@@ -8,7 +8,7 @@ import type { Progress } from "./progress.ts";
 import { rich } from "./rich.ts";
 import { siteName } from "./structured.ts";
 
-export const HOME = { path: "/", changed: "2026-12-31", digest: "18bfb0441188689c", counted: true } as const;
+export const HOME = { path: "/", changed: "2027-01-01", digest: "4736570a81923bd5", counted: true } as const;
 
 const forge = (name: string, href: string, logo: string): string => `<li><a href="${href}" aria-label="${name}" title="${name}">${logo}</a></li>`;
 

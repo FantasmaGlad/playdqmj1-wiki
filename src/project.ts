@@ -10,7 +10,7 @@ import type { Progress } from "./progress.ts";
 import { rich } from "./rich.ts";
 import { breadcrumb, projectFacts } from "./structured.ts";
 
-export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "d617075ec25a063c", counted: true } as const;
+export const PROJECT = { path: PROJECT_PATH, changed: "2027-01-01", digest: "bf194a7841e314b5", counted: true } as const;
 
 const link = (href: string, label: string): string => `<a href="${href}">${escape(label)}</a>`;
 const paragraphs = (texts: readonly string[]): string => texts.map((text) => `<p>${escape(text)}</p>`).join("\n");

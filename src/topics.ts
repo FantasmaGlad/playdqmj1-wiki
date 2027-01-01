@@ -13,7 +13,7 @@ export const TOPICS: readonly Entry[] = [
   { name: "decompilation", path: "/decompilation/", changed: "2027-01-01", digest: "5abc18717201a41b", counted: true },
   { name: "multiplayer", path: "/multiplayer/", changed: "2027-01-01", digest: "7e7a3baac054ddc7", counted: false },
   { name: "port", path: "/port/", changed: "2027-01-01", digest: "aa63ebac512bae09", counted: false },
-  { name: "formats", path: "/formats/", changed: "2027-01-01", digest: "8d6454dd05399792", counted: false },
+  { name: "formats", path: "/formats/", changed: "2027-01-01", digest: "074cb756530b86a3", counted: false },
 ];
 
 function contentOf({ rows, table: grid, dataset, texts = [], commands }: Section, write: (text: string) => string): string {

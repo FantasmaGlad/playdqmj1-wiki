@@ -5,7 +5,7 @@ export const ABOUT_FR: About = {
   description:
     "Ce qu’est PlayDQMJ1 et ce qui fonctionne, qui l’écrit, ses sites et ses dépôts, comment vérifier une version, et à qui appartiennent les droits du jeu.",
   heading: "À propos de PlayDQMJ1",
-  lead: "PlayDQMJ1 est un projet de fans non officiel. Il décompile en C Dragon Quest Monsters Joker (DQMJ1), sorti sur Nintendo DS au Japon en 2006, et lui construit un nouveau moteur en Rust. Ce moteur tourne sur PC et dans le navigateur, où il sert pour l’instant de visionneuse de modèles et de musique.",
+  lead: "PlayDQMJ1 est un projet de fans non officiel. Il décompile en C Dragon Quest Monsters Joker (DQMJ1), sorti sur Nintendo DS au Japon en 2006, et lui construit un nouveau moteur en Rust. Ce moteur tourne sur PC et dans le navigateur. Pour l’instant, c’est une visionneuse de modèles et de musique.",
   names: { game: "Dragon Quest Monsters Joker", others: ["ドラゴンクエストモンスターズ ジョーカー", "DQMJ", "DQMJ1"] },
   identity: {
     game: ["Jeu", "Dragon Quest Monsters Joker, en japonais ドラゴンクエストモンスターズ ジョーカー, souvent abrégé en DQMJ ou DQMJ1"],

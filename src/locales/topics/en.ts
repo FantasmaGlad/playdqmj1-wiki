@@ -155,7 +155,7 @@ export const TOPICS_EN: Topics = {
         title: "Modding",
         rows: [
           ["Files of the ROM", "[dqmj1-extract](tools) writes them all to a folder"],
-          ["Encounters, skill sets, events", "Editable with the [DQMJ1 ROM Editor](romEditor), on a North American or Japanese ROM"],
+          ["Encounters, skill sets, events", "Editable with the [DQMJ1 ROM Editor](romEditor), on a North American or Japanese ROM. Its event editing is experimental"],
           ["Music", "The [music editor](music) exports a song in the formats of the game, without putting it into a ROM"],
           ["Models, textures", "PlayDQMJ1 reads them, and has no tool to replace them"],
         ],
@@ -192,7 +192,7 @@ export const TOPICS_EN: Topics = {
       {
         title: "Tools by other fans",
         rows: [
-          ["DQMJ1 ROM Editor", "[ExcaliburZero’s editor](romEditor) changes starters, bosses, gift monsters, skill sets and cutscenes from a graphical interface, then exports the patched ROM. Its illustrated guide goes from a first starter swap to event scripts. For Windows and Linux"],
+          ["DQMJ1 ROM Editor", "[ExcaliburZero’s editor](romEditor) changes starters, bosses, gift monsters, skill sets and cutscenes from a graphical interface, then exports the patched ROM. Its illustrated guide goes from a first starter swap to event scripts, which it marks as experimental. For Windows and Linux"],
           ["DQMJ1 Randomizer", "[This one](randomizer), also by ExcaliburZero, draws new monsters for the encounters and new rewards for the skill sets. It can also remove the dialogue, for a faster run"],
           ["dqmj1_util", "[A Python library](pythonLibrary) by the same author, which opens a ROM, changes its data in a few lines and writes the result"],
         ],

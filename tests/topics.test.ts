@@ -79,8 +79,10 @@ test("the data of the decompilation has its file, its day, its license and a des
 });
 
 test("the page of the decompilation gives both digests of the ROM whole", () => {
-  assert.match(EUROPEAN_ROM.sha1, /^[0-9a-f]{40}$/);
-  assert.match(EUROPEAN_ROM.sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(EUROPEAN_ROM, {
+    sha1: "ac92cb26f38c8117c3a898a7b8bc5bce73007d2c",
+    sha256: "9c6295eb95cdb72618dae45019b3aa02aa926f74368b2f79eaaa0d6e728368a7",
+  });
   for (const locale of LOCALES) {
     for (const digest of Object.values(EUROPEAN_ROM)) assert.ok(mainOf(htmlOf(locale, "decompilation")).includes(`<dd><code>${digest}</code></dd>`), locale.lang);
   }

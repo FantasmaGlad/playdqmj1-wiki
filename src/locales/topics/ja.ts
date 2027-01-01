@@ -155,7 +155,7 @@ export const TOPICS_JA: Topics = {
         title: "改造（MOD）",
         rows: [
           ["ROM のファイル", "[dqmj1-extract](tools) ですべてフォルダーに書き出せます"],
-          ["出現モンスター、スキル、イベント", "[DQMJ1 ROM Editor](romEditor) で変更できます。対象は北米版と日本版の ROM です"],
+          ["出現モンスター、スキル、イベント", "[DQMJ1 ROM Editor](romEditor) で変更できます。対象は北米版と日本版の ROM です。イベントの編集は実験的な機能です"],
           ["音楽", "[作曲ツール](music)で、曲をゲームの形式で書き出せます。ROM に入れる機能はありません"],
           ["モデル、テクスチャ", "PlayDQMJ1 で読み取れますが、差し替えるツールはありません"],
         ],
@@ -192,7 +192,7 @@ export const TOPICS_JA: Topics = {
       {
         title: "ほかのファンが作ったツール",
         rows: [
-          ["DQMJ1 ROM Editor", "[ExcaliburZero さんのエディター](romEditor)です。最初のモンスター、ボス、もらえるモンスター、スキル、イベントシーンを画面上で変更し、変更後の ROM を書き出せます。図入りの説明書（英語）は、最初のモンスターの変更からイベントスクリプトまで扱っています。Windows と Linux 用です"],
+          ["DQMJ1 ROM Editor", "[ExcaliburZero さんのエディター](romEditor)です。最初のモンスター、ボス、もらえるモンスター、スキル、イベントシーンを画面上で変更し、変更後の ROM を書き出せます。図入りの説明書（英語）は、最初のモンスターの変更からイベントスクリプト（実験的な機能）まで扱っています。Windows と Linux 用です"],
           ["DQMJ1 Randomizer", "[同じく ExcaliburZero さんのツール](randomizer)です。出現するモンスターと、スキルで覚える内容をランダムに変えます。会話を省いて、ゲームを速く進めることもできます"],
           ["dqmj1_util", "[同じ作者による Python ライブラリ](pythonLibrary)です。ROM を開き、数行のコードでデータを変更して保存できます"],
         ],

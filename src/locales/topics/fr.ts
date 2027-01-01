@@ -155,7 +155,7 @@ export const TOPICS_FR: Topics = {
         title: "Modding",
         rows: [
           ["Fichiers de la ROM", "[dqmj1-extract](tools) les écrit tous dans un dossier"],
-          ["Rencontres, compétences, événements", "Modifiables avec [DQMJ1 ROM Editor](romEditor), sur une ROM nord-américaine ou japonaise"],
+          ["Rencontres, compétences, événements", "Modifiables avec [DQMJ1 ROM Editor](romEditor), sur une ROM nord-américaine ou japonaise. L’édition des événements y est expérimentale"],
           ["Musique", "L’[éditeur de musique](music) exporte un morceau dans les formats du jeu, sans le mettre dans une ROM"],
           ["Modèles, textures", "PlayDQMJ1 les lit, mais n’a pas d’outil pour les remplacer"],
         ],
@@ -192,7 +192,7 @@ export const TOPICS_FR: Topics = {
       {
         title: "Outils d’autres fans",
         rows: [
-          ["DQMJ1 ROM Editor", "[L’éditeur d’ExcaliburZero](romEditor) permet de changer depuis une interface graphique les monstres de départ, les boss, les monstres offerts, les compétences et les cinématiques, puis d’exporter la ROM modifiée. Son guide illustré, en anglais, va d’un premier monstre de départ remplacé jusqu’aux scripts d’événements. Pour Windows et Linux"],
+          ["DQMJ1 ROM Editor", "[L’éditeur d’ExcaliburZero](romEditor) permet de changer depuis une interface graphique les monstres de départ, les boss, les monstres offerts, les compétences et les cinématiques, puis d’exporter la ROM modifiée. Son guide illustré, en anglais, va d’un premier monstre de départ remplacé jusqu’aux scripts d’événements, encore expérimentaux. Pour Windows et Linux"],
           ["DQMJ1 Randomizer", "[Cet outil](randomizer), lui aussi d’ExcaliburZero, tire au hasard les monstres rencontrés et ce que rapportent les compétences. Il peut aussi retirer les dialogues, pour une partie plus rapide"],
           ["dqmj1_util", "[Une bibliothèque Python](pythonLibrary) du même auteur, qui ouvre une ROM, en change les données en quelques lignes et écrit le résultat"],
         ],
